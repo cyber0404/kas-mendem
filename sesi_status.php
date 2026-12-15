@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/config.php';header('Content-Type: application/json');$u=$_SESSION['user']??null;echo json_encode(['login'=>(bool)$u,'nama'=>$u['nama_lengkap']??$u['username']??'','role'=>$u['role']??'']);
