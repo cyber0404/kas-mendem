@@ -1,0 +1,1 @@
+<?php require 'config.php';$_SESSION=[];if(session_id()){session_destroy();}setcookie(session_name(),'',time()-3600,'/');setcookie('mendem_login','',time()-3600,'/');header('Cache-Control: no-store, no-cache, must-revalidate');header('Location: index.php?logout=1');exit;
