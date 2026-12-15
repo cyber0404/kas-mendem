@@ -1,0 +1,13 @@
+<?php ob_start(); require_once __DIR__.'/config.php';require_once __DIR__.'/keamanan.php';sesi_aman();
+$u=$_SESSION['user']??null;if(!$u){header('Location: login.php');exit;}if(!in_array($u['role']??'',['kadus','rw','admin'],true)){header('Location: rt.php');exit;}
+function h($s){return htmlspecialchars((string)($s??''),ENT_QUOTES,'UTF-8');}
+function e($s){return h($s);}
+function rp($n){return 'Rp'.number_format((int)$n,0,',','.');}
+function admin_head($judul,$aktif){global $pdo;
+echo '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.h($judul).' — Admin Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu53"><link rel="icon" type="image/png" href="logo-final.png?v=mendem200"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=mendem200"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=mendem200"><link rel="manifest" href="manifest.webmanifest?v=mendem200"></head><body><main class="wrap"><header class="card"><h1>'.h($judul).'</h1><p>Admin Kadus Dusun Mendem, Desa Panaragan</p></header>';include __DIR__.'/statistik_rt.php';}
+echo '<link rel="stylesheet" href="app.css?v=20261216menu53">';echo '<style>table{width:100%!important}td,th{padding:8px!important}body td .btn{min-width:50px!important;padding:6px 7px!important}</style>';
+function admin_foot(){echo '<footer>Dikembangkan untuk pelayanan transparansi warga<br><strong>Created by Cyber 004</strong></footer></main><script src="app.js?v=20261216menu53"></script><script src="shell.js?v=20261216menu53';}
+
+register_shutdown_function(function(){echo '<style>main table tr td,main table tbody tr td{background:#0b2239!important;color:#eaf4ff!important}main table tbody tr:nth-child(even) td{background:#102f4d!important;color:#eaf4ff!important}</style><script>(function(){function f(){document.querySelectorAll("a").forEach(function(a){var h=a.getAttribute("href")||"";if(h.indexOf("kk.php")>-1&&a.textContent.indexOf("Input")<0)a.textContent=a.textContent.replace(/KK\s*$/,"Input KK");if(h.indexOf("anggota.php")>-1&&a.textContent.indexOf("Data")<0)a.textContent=a.textContent.replace(/Penduduk\s*$/,"Data Penduduk");});}f();setInterval(f,400);})();</script>';});
+
+register_shutdown_function(function(){echo '<script>setInterval(function(){document.querySelectorAll("a").forEach(function(a){var h=a.getAttribute("href")||"";if(h.indexOf("kk.php")>-1&&a.textContent.indexOf("Input")<0)a.textContent=a.textContent.replace("KK","Input KK");if(h.indexOf("anggota.php")>-1&&a.textContent.indexOf("Data")<0)a.textContent=a.textContent.replace("Penduduk","Data Penduduk");});},300);</script>';});
