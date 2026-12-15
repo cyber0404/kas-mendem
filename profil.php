@@ -1,0 +1,7 @@
+<?php require 'admin_layout.php'; $cfg=$pdo->query('SELECT * FROM pengaturan WHERE id=1')->fetch()?:[]; $msg=''; if($_SERVER['REQUEST_METHOD']=='POST'){csrf_check();$pdo->prepare('UPDATE pengaturan SET nama_desa=?,nama_dusun=?,alamat_kantor=?,nama_kadus=?,nama_rw=? WHERE id=1')->execute([trim($_POST['nama_desa']),trim($_POST['nama_dusun']),trim($_POST['alamat']),trim($_POST['kadus']),trim($_POST['rw'])]);$msg='Profil tersimpan.';$cfg=$pdo->query('SELECT * FROM pengaturan WHERE id=1')->fetch();} admin_head('Profil Dusun','profil');  ?>
+<div class=card><h2>🪪 Profil Dusun</h2><?php if($msg)echo '<p class=badge>'.htmlspecialchars($msg).'</p>';?><form method=post><?=csrf_field()?><div class=grid>
+<label>Nama Desa<input name=nama_desa value="<?=htmlspecialchars((string)($cfg['nama_desa']??'Panaragan'))?>" required></label>
+<label>Nama Dusun<input name=nama_dusun value="<?=htmlspecialchars((string)($cfg['nama_dusun']??'Mendem'))?>" required></label>
+<label>Nama Kadus<input name=kadus value="<?=htmlspecialchars((string)($cfg['nama_kadus']??''))?>"></label>
+<label>Nama RW<input name=rw value="<?=htmlspecialchars((string)($cfg['nama_rw']??''))?>"></label>
+<label>Alamat Kantor<input name=alamat value="<?=htmlspecialchars((string)($cfg['alamat_kantor']??''))?>"></label></div><p><button>💾 Simpan Profil</button></p></form></div><p>Dikembangkan untuk pelayanan transparansi warga<br><b>Created by Cyber 004</b></p><script src="shell.js?v=20261216menu53"></script><script src="drawer.js?v=20261216menu53"></script></body></html>
