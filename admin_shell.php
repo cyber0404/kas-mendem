@@ -5,7 +5,7 @@
 <h4>Dashboard</h4><a href="admin.php">Dashboard</a><a href="rt.php">Dashboard RT</a>
 <h4>Kas</h4><a href="verifikasi.php">Verifikasi</a><a href="pemasukan.php">Pemasukan</a><a href="pengeluaran.php">Pengeluaran</a><a href="laporan.php">Laporan</a><a href="musdus.php">Musdus</a><a href="statistik_rt.php">Statistik RT</a><a href="koreksi.php">Koreksi/Batal</a>
 <h4>Warga</h4><a href="kk_crud.php">Input KK</a><a href="anggota.php">Data Penduduk</a><a href="rekomendasi.php">Rekomendasi</a><a href="bansos.php">Bansos</a><a href="kartu.php">Kartu Iuran</a>
-<h4>Layanan</h4><a href="whatsapp.php">WhatsApp</a><a href="qris.php">QRIS</a><a href="salat.php">Salat</a><a href="media.php">Media</a><a href="fitur.php">Fitur Lengkap</a><a href="pusat.php">Pusat</a>
+<h4>Kesehatan &amp; Keamanan</h4><a href="posyandu.php">Posyandu Balita</a><a href="ronda.php">Jadwal Ronda</a><h4>Layanan</h4><a href="whatsapp.php">WhatsApp</a><a href="qris.php">QRIS</a><a href="salat.php">Salat</a><a href="media.php">Media</a><a href="fitur.php">Fitur Lengkap</a><a href="pusat.php">Pusat</a>
 <h4>Sistem</h4><a href="akun.php">Akun</a><a href="profil.php">Profil</a><a href="pengaturan.php">Pengaturan</a><a href="backup.php">Backup</a><a href="keamanan.php">Keamanan</a><a href="sistem.php">Sistem</a>
 <h4>Portal</h4><a href="index.php">Portal</a><a href="tv.php">TV</a><a href="logout.php">Logout</a></nav>
 <script>document.querySelectorAll('#admDrawer a').forEach(function(a){if(a.getAttribute('href')===location.pathname.split('/').pop())a.classList.add('active')});document.querySelectorAll('nav:not(#admDrawer),header').forEach(function(n){if(/Login Petugas|Transparansi Kas/.test(n.textContent)&&!n.closest('.admbar'))n.style.display='none'});</script>

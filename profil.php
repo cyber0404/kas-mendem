@@ -4,4 +4,4 @@
 <label>Nama Dusun<input name=nama_dusun value="<?=htmlspecialchars((string)($cfg['nama_dusun']??'Mendem'))?>" required></label>
 <label>Nama Kadus<input name=kadus value="<?=htmlspecialchars((string)($cfg['nama_kadus']??''))?>"></label>
 <label>Nama RW<input name=rw value="<?=htmlspecialchars((string)($cfg['nama_rw']??''))?>"></label>
-<label>Alamat Kantor<input name=alamat value="<?=htmlspecialchars((string)($cfg['alamat_kantor']??''))?>"></label></div><p><button>💾 Simpan Profil</button></p></form></div><p>Dikembangkan untuk pelayanan transparansi warga<br><small><em>Created by Cyber 004</em></small></p><script src="shell.js?v=20261216menu54"></script><script src="drawer.js?v=20261216menu53"></script></body></html>
+<label>Alamat Kantor<input name=alamat value="<?=htmlspecialchars((string)($cfg['alamat_kantor']??''))?>"></label></div><p><button>💾 Simpan Profil</button></p></form></div><p><small><em>Created by Cyber 004</em></small></p><script src="shell.js?v=20261216menufix4"></script><script src="drawer.js?v=20261216menu53"></script></body></html>

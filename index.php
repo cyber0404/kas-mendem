@@ -247,7 +247,13 @@ $listBansos = $stmtBansos->fetchAll();
     <form method="GET" class="row g-2 align-items-center mb-4 bg-white p-3 rounded shadow-sm">
         <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?>
 </form>
-    <div id="cek-kk" class="card shadow-sm border-0 mb-4">
+    <?php require_once __DIR__.'/layanan_warga.php'; lw_ensure_tables($pdo); $lwStats=lw_balita_stats($pdo); $lwNext=lw_posyandu_upcoming($pdo,1); $lwNext=$lwNext?$lwNext[0]:null; $lwMalam=lw_ronda_malam_ini($pdo); ?>
+<style>.mendem-layanan{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:22px 0}.mendem-layanan article{background:linear-gradient(145deg,#123c2a,#102a43);border:1px solid #ffffff2a;border-radius:20px;padding:22px;box-shadow:0 14px 34px #0006;color:#e5f4ec}.mendem-layanan h2{color:#ffd166;margin:6px 0 10px;font-size:clamp(24px,4vw,34px)}.mendem-layanan p{line-height:1.65;color:#dbeafe}.mendem-layanan .angka{font-size:42px;font-weight:900;color:#fff;line-height:1}.mendem-layanan .label{display:inline-block;background:#15803d;color:#fff;border-radius:999px;padding:4px 11px;font-weight:900;font-size:13px}.mendem-layanan .tombol{display:inline-block;margin-top:12px;background:#15803d;color:#fff!important;text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:900}.mendem-layanan ul{margin:10px 0;padding-left:20px;line-height:1.75;color:#dbeafe}</style>
+<section class="mendem-layanan" aria-label="Posyandu Balita dan Jadwal Ronda">
+<article><span class="label">KESEHATAN BALITA</span><h2>👶 Posyandu Balita</h2><div class="angka"><?=number_format($lwStats['total'],0,',','.')?> <small style="font-size:18px">balita</small></div><p>RT 015: <strong><?=$lwStats['per_rt']['015']?></strong> · RT 016: <strong><?=$lwStats['per_rt']['016']?></strong> · RT 017: <strong><?=$lwStats['per_rt']['017']?></strong><br><?php if($lwNext): ?>Jadwal berikutnya: <strong><?=lw_h(lw_tanggal_id($lwNext['tanggal']))?></strong>, <?=lw_h(lw_jam($lwNext['jam_mulai'],$lwNext['jam_selesai']))?><?php if($lwNext['tempat']): ?> di <?=lw_h($lwNext['tempat'])?><?php endif; ?>.<?php else: ?>Jadwal berikutnya <strong>belum diumumkan</strong> kader posyandu.<?php endif; ?></p><a class="tombol" href="posyandu.php">Lihat Posyandu Balita →</a></article>
+<article><span class="label">KEAMANAN LINGKUNGAN</span><h2>🛡️ Jadwal Ronda per RT</h2><p><strong>Malam ini — <?=lw_h(lw_hari_ini())?></strong></p><ul><?php foreach($lwMalam as $lwRt=>$lwRows): ?><li>RT <?=lw_h($lwRt)?>: <?php if($lwRows): ?><?=lw_h(implode('; ',array_map(function($r){return $r['petugas']?:'Petugas belum ditulis';},$lwRows)))?><?php else: ?><span style="color:#fde68a">belum diisi</span><?php endif; ?></li><?php endforeach; ?></ul><a class="tombol" href="ronda.php">Lihat Jadwal Ronda →</a></article>
+</section>
+<div id="cek-kk" class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span class="fw-bold">Cek Status Pembayaran Kas Warga (<?= namaBulan($bulanPilih) ?> <?= $tahunPilih ?>)</span>
             <form method="GET" action="#cek-kk" class="d-flex gap-2">
@@ -549,11 +555,6 @@ $listBansos = $stmtBansos->fetchAll();
     </div>
 </div>
 
-<!-- Footer & Credit Manual -->
-    <div class="fw-semibold"><?= htmlspecialchars($cfg['footer_teks'] ?: 'Sistem Transparansi Kas Warga & Bansos') ?> — <?= htmlspecialchars((string)($cfg['nama_dusun'] ?? '')) ?>, <?= htmlspecialchars((string)($cfg['nama_desa'] ?? '')) ?></div>
-    <?php if (!empty($cfg['credit_teks'])): ?>
-        <div class="text-white-50 mt-1"><?= htmlspecialchars((string)($cfg['credit_teks'] ?? '')) ?></div>
-    <?php endif; ?>
 </footer>
 
 <script src="assets/bootstrap.bundle.min.js?v=8"></script>
@@ -620,7 +621,7 @@ new Chart(document.getElementById('chartTrenSaldo'), {
     }
 });
 });</script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div>Dikembangkan untuk pelayanan transparansi warga</div><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261216wa70" defer></script><script src="shell.js?v=20261216menu54"></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261216noa11y" defer></script><script src="shell.js?v=20261216menufix4"></script><script>/* Slideshow index autoplay tap next */
 (function(){function init(){var el=document.getElementById("carouselKegiatan");if(!el||el.dataset.slideOn)return;var items=Array.prototype.slice.call(el.querySelectorAll(".carousel-item"));if(items.length<2)return;el.dataset.slideOn="1";el.removeAttribute("data-bs-ride");var i=0;items.forEach(function(x,k){if(x.classList.contains("active"))i=k;});var inds=Array.prototype.slice.call(el.querySelectorAll(".carousel-indicators button"));var timer=null;
 function show(n){i=((n%items.length)+items.length)%items.length;items.forEach(function(x,k){x.classList.toggle("active",k===i);x.style.display=k===i?"block":"none";});inds.forEach(function(b,k){b.classList.toggle("active",k===i);});}
 function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){show(i+1);},3500);}

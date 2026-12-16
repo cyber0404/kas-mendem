@@ -1,0 +1,7 @@
+config.php
+.env
+.env.*
+uploads/
+*.bak*
+backup-*/
+*.log

@@ -179,14 +179,6 @@ function mendemSlideInit(){
 /*MENDEM-AMAN-20261215 draft confirm font kontras notifikasi periode*/
 (function(){function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}ready(function(){
  setTimeout(function(){if(window.mendemSlideInit)mendemSlideInit()},600);
- // Font size + contrast controls
- var wrap=document.createElement('div');wrap.className='mendem-fontctl';wrap.style.cssText='position:fixed;left:12px;bottom:124px;z-index:1002;display:flex;gap:6px';
- var size=parseInt(localStorage.getItem('mendem-font')||'17',10);
- function setSize(){document.documentElement.style.fontSize=size+'px';localStorage.setItem('mendem-font',size)}
- setSize();
- [['A-',function(){size=Math.max(14,size-1);setSize()}],['A+',function(){size=Math.min(24,size+1);setSize()}],['Kontras',function(){document.body.classList.toggle('mode-kontras');localStorage.setItem('mendem-kontras',document.body.classList.contains('mode-kontras')?'1':'0')}]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.style.cssText='border-radius:999px;padding:8px 12px;background:#14532d;color:#fff;border:0;font-weight:700';b.onclick=x[1];wrap.appendChild(b)});
- document.body.appendChild(wrap);
- if(localStorage.getItem('mendem-kontras')==='1')document.body.classList.add('mode-kontras');
  // Confirm before delete (clear wording)
  document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var t=(a.textContent+' '+(a.href||'')).toLowerCase();if(/hapus|delete/.test(t)&&!a.dataset.confirmed){if(!confirm('Yakin menghapus data ini? Tindakan ini dicatat di riwayat. Gunakan Koreksi bila transaksi kas.')){e.preventDefault();e.stopPropagation()}}},true);
  // Draft autosave long forms (no password/file)
