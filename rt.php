@@ -324,5 +324,5 @@ function filterTabelKK() {
     });
 }
 </script>
-<?php include __DIR__.'/statistik_rt.php';?><footer style="text-align:center;padding:24px 16px;color:#456"><div>Dikembangkan untuk pelayanan transparansi warga</div><div><strong>Created by Cyber 004</strong></div></footer><script src="app.js?v=20261216menu53" defer></script><script src="shell.js?v=20261216menu53"></script><?php include 'admin_shell.php'; include 'wa_float.php'; ?><script src="drawer.js?v=20261216menu53"></script></body>
+<?php include __DIR__.'/statistik_rt.php';?><footer style="text-align:center;padding:24px 16px;color:#456"><div>Dikembangkan untuk pelayanan transparansi warga</div><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261216menu53" defer></script><script src="shell.js?v=20261216menu54"></script><?php include 'admin_shell.php'; include 'wa_float.php'; ?><script src="drawer.js?v=20261216menu53"></script></body>
 </html>

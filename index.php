@@ -245,7 +245,63 @@ $listBansos = $stmtBansos->fetchAll();
 
 <div class="container mb-5">
     <form method="GET" class="row g-2 align-items-center mb-4 bg-white p-3 rounded shadow-sm">
-        <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?><div class="col-12 col-sm-auto fw-bold text-secondary">Filter Periode Laporan:</div>
+        <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?>
+</form>
+    <div id="cek-kk" class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="fw-bold">Cek Status Pembayaran Kas Warga (<?= namaBulan($bulanPilih) ?> <?= $tahunPilih ?>)</span>
+            <form method="GET" action="#cek-kk" class="d-flex gap-2">
+                <input type="hidden" name="bulan" value="<?= $bulanPilih ?>">
+                <input type="hidden" name="tahun" value="<?= $tahunPilih ?>">
+                <input type="text" name="cari_kk" class="form-control form-control-sm" placeholder="Cari nama kepala KK / RT..." value="<?= htmlspecialchars((string)($cariKK ?? '')) ?>">
+                <button class="btn btn-primary btn-sm">Cari</button>
+            </form>
+        </div>
+        <div class="card-body table-responsive" style="max-height: 360px; overflow-y: auto;">
+            <table class="table table-sm table-bordered table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                    <tr>
+                        <th>RT</th>
+                        <th>No. KK</th>
+                        <th>Kepala Keluarga</th>
+                        <th>Kondisi & Status</th>
+                        <th class="text-end">Nominal</th>
+                        <th class="text-center">Status Bulan Ini</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($listWargaIuran)): ?>
+                        <tr><td colspan="6" class="text-center text-muted">Data KK tidak ditemukan.</td></tr>
+                    <?php else: foreach ($listWargaIuran as $wi):
+                        $sudahCatat = ($wi['nominal'] !== null);
+                    ?>
+                        <tr>
+                            <td class="text-center fw-bold">RT <?= htmlspecialchars((string)($wi['rt'] ?? '')) ?></td>
+                            <td class="font-monospace"><?= maskNomor($wi['no_kk']) ?></td>
+                            <td class="fw-semibold"><?= htmlspecialchars((string)($wi['nama_kepala'] ?? '')) ?></td>
+                            <td>
+                                <span class="badge bg-light text-dark border"><?= htmlspecialchars((string)($wi['kategori_ekonomi'] ?? '')) ?></span>
+                                <?php if ($wi['status_warga'] !== 'Aktif'): ?>
+                                    <span class="badge bg-danger"><?= htmlspecialchars((string)($wi['status_warga'] ?? '')) ?></span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="text-end fw-bold"><?= $sudahCatat ? rupiah($wi['nominal']) : '-' ?></td>
+                            <td class="text-center">
+                                <?php if ($sudahCatat): ?>
+                                    <span class="badge bg-success">Sudah Bayar ke RT<?php if (($wi['status_setor'] ?? '') !== 'Di RT' && !empty($wi['status_setor'])): ?> (<?= htmlspecialchars((string)$wi['status_setor']) ?>)<?php endif; ?></span>
+                                <?php else: ?>
+                                    <span class="badge bg-secondary">Belum Bayar</span>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<form method="GET" class="row g-2 align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+<div class="col-12 col-sm-auto fw-bold text-secondary">Filter Periode Laporan:</div>
         <div class="col-6 col-sm-auto">
             <select name="bulan" class="form-select form-select-sm">
                 <?php for($b=1;$b<=12;$b++): ?>
@@ -298,7 +354,7 @@ $listBansos = $stmtBansos->fetchAll();
                     <div class="small mt-1">
                         <div>Di RT: <b><?= rupiah($danaDiRT) ?></b></div>
                         <div>Di RW: <b><?= rupiah($danaDiRW) ?></b></div>
-                        <div class="text-success">Di Kadus/Lurah: <b><?= rupiah($danaDiKadus) ?></b></div><div>Bonus RT (10%): <b><?= rupiah(($danaDiRT+$danaDiRW+$danaDiKadus)*0.1) ?></b></div><div>Setor Kadus (90%): <b><?= rupiah(($danaDiRT+$danaDiRW+$danaDiKadus)*0.9) ?></b></div>
+                        <div class="text-success">Di Kadus/Lurah: <b><?= rupiah($danaDiKadus) ?></b></div>
                     </div>
                 </div>
             </div>
@@ -369,59 +425,6 @@ $listBansos = $stmtBansos->fetchAll();
                             <td class="text-end text-warning fw-semibold"><?= rupiah($r['posisi_rt']) ?></td>
                             <td class="text-end text-primary fw-semibold"><?= rupiah($r['posisi_rw']) ?></td>
                             <td class="text-end text-success fw-bold"><?= rupiah($r['posisi_kadus']) ?></td>
-                        </tr>
-                    <?php endforeach; endif; ?>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div id="cek-kk" class="card shadow-sm border-0 mb-4">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <span class="fw-bold">Transparansi Iuran Per KK (<?= namaBulan($bulanPilih) ?> <?= $tahunPilih ?>)</span>
-            <form method="GET" action="#cek-kk" class="d-flex gap-2">
-                <input type="hidden" name="bulan" value="<?= $bulanPilih ?>">
-                <input type="hidden" name="tahun" value="<?= $tahunPilih ?>">
-                <input type="text" name="cari_kk" class="form-control form-control-sm" placeholder="Cari nama kepala KK / RT..." value="<?= htmlspecialchars((string)($cariKK ?? '')) ?>">
-                <button class="btn btn-primary btn-sm">Cari</button>
-            </form>
-        </div>
-        <div class="card-body table-responsive" style="max-height: 360px; overflow-y: auto;">
-            <table class="table table-sm table-bordered table-hover align-middle mb-0 small">
-                <thead class="table-light">
-                    <tr>
-                        <th>RT</th>
-                        <th>No. KK</th>
-                        <th>Kepala Keluarga</th>
-                        <th>Kondisi & Status</th>
-                        <th class="text-end">Nominal</th>
-                        <th class="text-center">Status Bulan Ini</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (empty($listWargaIuran)): ?>
-                        <tr><td colspan="6" class="text-center text-muted">Data KK tidak ditemukan.</td></tr>
-                    <?php else: foreach ($listWargaIuran as $wi):
-                        $sudahCatat = ($wi['nominal'] !== null);
-                    ?>
-                        <tr>
-                            <td class="text-center fw-bold">RT <?= htmlspecialchars((string)($wi['rt'] ?? '')) ?></td>
-                            <td class="font-monospace"><?= maskNomor($wi['no_kk']) ?></td>
-                            <td class="fw-semibold"><?= htmlspecialchars((string)($wi['nama_kepala'] ?? '')) ?></td>
-                            <td>
-                                <span class="badge bg-light text-dark border"><?= htmlspecialchars((string)($wi['kategori_ekonomi'] ?? '')) ?></span>
-                                <?php if ($wi['status_warga'] !== 'Aktif'): ?>
-                                    <span class="badge bg-danger"><?= htmlspecialchars((string)($wi['status_warga'] ?? '')) ?></span>
-                                <?php endif; ?>
-                            </td>
-                            <td class="text-end fw-bold"><?= $sudahCatat ? rupiah($wi['nominal']) : '-' ?></td>
-                            <td class="text-center">
-                                <?php if ($sudahCatat): ?>
-                                    <span class="badge bg-success">Tercatat (<?= htmlspecialchars((string)($wi['status_setor'] ?? '')) ?>)</span>
-                                <?php else: ?>
-                                    <span class="badge bg-secondary">Belum Tercatat</span>
-                                <?php endif; ?>
-                            </td>
                         </tr>
                     <?php endforeach; endif; ?>
                 </tbody>
@@ -547,7 +550,6 @@ $listBansos = $stmtBansos->fetchAll();
 </div>
 
 <!-- Footer & Credit Manual -->
-<?php try{$qr=$pdo->query('SELECT * FROM qris_donasi WHERE id=1')->fetch(PDO::FETCH_ASSOC);}catch(Exception $e){$qr=null;} if($qr&&$qr['tampil']&&$qr['file']&&is_file(__DIR__.'/'.$qr['file'])):?><section class="card" style="text-align:center"><h2>🤲 <?=htmlspecialchars((string)($qr['judul'] ?? ''))?></h2><p><?=htmlspecialchars((string)($qr['deskripsi'] ?? ''))?></p><a href="qris.php"><img src="<?=htmlspecialchars((string)($qr['file'] ?? ''))?>" alt="QRIS donasi" style="max-width:min(80vw,380px);width:100%;border-radius:16px"></a><p><a href="qris.php"><strong>Scan QRIS untuk sedekah/donasi sukarela — jazakumullah khairan</strong></a></p></section><?php endif;?><section class="card" style="text-align:center"><h2>🕌 Jadwal Salat & Imsakiyah</h2><p>Dusun Mendem, Desa Panaragan, Kecamatan Cikoneng, Kabupaten Ciamis. Imsak, Subuh, Terbit, Duha, Zuhur, Asar, Magrib, Isya — update otomatis Kemenag, hitung mundur salat berikutnya.</p><p><a href="salat.php"><strong>Lihat Jadwal Salat</strong></a></p></section><?php include __DIR__.'/statistik_umur.php';?><?php include __DIR__.'/statistik_rt.php';?><?php include __DIR__.'/bansos_publik.php';?><?php require_once __DIR__.'/_santunan.php';echo santunan_publik_html($pdo);?><?php ?><footer class="bg-dark text-white text-center py-3 small px-3">
     <div class="fw-semibold"><?= htmlspecialchars($cfg['footer_teks'] ?: 'Sistem Transparansi Kas Warga & Bansos') ?> — <?= htmlspecialchars((string)($cfg['nama_dusun'] ?? '')) ?>, <?= htmlspecialchars((string)($cfg['nama_desa'] ?? '')) ?></div>
     <?php if (!empty($cfg['credit_teks'])): ?>
         <div class="text-white-50 mt-1"><?= htmlspecialchars((string)($cfg['credit_teks'] ?? '')) ?></div>
@@ -618,7 +620,7 @@ new Chart(document.getElementById('chartTrenSaldo'), {
     }
 });
 });</script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div>Dikembangkan untuk pelayanan transparansi warga</div><div><strong>Created by Cyber 004</strong></div></footer><script src="app.js?v=20261216wa70" defer></script><script src="shell.js?v=20261216menu53"></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div>Dikembangkan untuk pelayanan transparansi warga</div><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261216wa70" defer></script><script src="shell.js?v=20261216menu54"></script><script>/* Slideshow index autoplay tap next */
 (function(){function init(){var el=document.getElementById("carouselKegiatan");if(!el||el.dataset.slideOn)return;var items=Array.prototype.slice.call(el.querySelectorAll(".carousel-item"));if(items.length<2)return;el.dataset.slideOn="1";el.removeAttribute("data-bs-ride");var i=0;items.forEach(function(x,k){if(x.classList.contains("active"))i=k;});var inds=Array.prototype.slice.call(el.querySelectorAll(".carousel-indicators button"));var timer=null;
 function show(n){i=((n%items.length)+items.length)%items.length;items.forEach(function(x,k){x.classList.toggle("active",k===i);x.style.display=k===i?"block":"none";});inds.forEach(function(b,k){b.classList.toggle("active",k===i);});}
 function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){show(i+1);},3500);}

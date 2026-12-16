@@ -12,11 +12,9 @@ Aplikasi Online Dusun Mendem untuk umum agar bermanfaat.
 1. Butuh PHP 8+, MySQL/MariaDB, web server.
 2. Salin file ke document root.
 3. Buat database, salin config.example.php menjadi config.php, isi kredensial Anda sendiri.
-4. Buat tabel sesuai kode, buat user admin.
+4. Import skema dari instalasi Anda / buat tabel sesuai kode, buat user admin.
 5. Pastikan folder uploads dapat ditulis web server.
 6. Akses index.php, login admin, isi Pengaturan.
 
 ## Keamanan
 Jangan commit config.php, data warga, foto pribadi, token, atau password. Repo ini tanpa rahasia dan tanpa data warga.
-
-Paket lengkap: kas-mendem-github.tgz
