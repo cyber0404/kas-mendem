@@ -33,7 +33,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 $stats=lw_balita_stats($pdo);
 $jadwal=lw_posyandu_upcoming($pdo,12);
 $semua=lw_can_manage()?lw_posyandu_all($pdo):[];
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posyandu Balita - Dusun Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu54"><?php lw_style(); ?></head><body>
+?><!doctype html><html lang="id"><head><link rel="stylesheet" href="tema.css?v=20261218tema29"><script src="tema.js?v=20261218tema29"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posyandu Balita - Dusun Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu54"><?php lw_style(); ?></head><body>
 <main class="lw-wrap">
 <section class="lw-hero"><span class="lw-badge">KESEHATAN BALITA</span><h1>👶 Posyandu Balita Dusun Mendem</h1><p>Jadwal, data agregat balita per RT, dan panduan layanan posyandu. Nama anak tidak ditampilkan ke publik; halaman ini hanya menampilkan jumlah balita agar privasi keluarga tetap terjaga.</p></section>
 <?php if(isset($_GET['ok'])): ?><div class="lw-card"><p>✅ Jadwal posyandu berhasil diperbarui.</p></div><?php endif; ?>
@@ -75,5 +75,5 @@ $semua=lw_can_manage()?lw_posyandu_all($pdo):[];
 <p><a class="lw-btn alt" href="index.php">← Kembali ke Beranda</a> <a class="lw-btn" href="ronda.php">Jadwal Ronda per RT →</a></p>
 </main>
 <footer style="text-align:center;padding:24px;color:#cbd5e1"><strong>Kas Warga Dusun Mendem</strong><br><em>Created by Cyber 004</em></footer>
-<script src="shell.js?v=20261218pindah5"></script><script src="app.js?v=20261216noa11y"></script><script src="drawer.js?v=20261216menu53"></script>
+<script src="shell.js?v=20261218tema29"></script><script src="app.js?v=20261218tema29"></script><script src="drawer.js?v=20261216menu53"></script>
 </body></html>

@@ -126,7 +126,7 @@ $listBansos = $stmtBansos->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="id">
-<head>
+<head><link rel="stylesheet" href="tema.css?v=20261218tema29"><script src="tema.js?v=20261218tema29"></script>
     <meta charset="UTF-8">
     <meta name="description" content="Transparansi kas dan bantuan sosial warga Dusun Mendem."><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rekap Pungutan &amp; Setoran - Dusun Mendem</title>
@@ -230,6 +230,6 @@ $listBansos = $stmtBansos->fetchAll();
 </footer>
 
 <script src="assets/bootstrap.bundle.min.js?v=8"></script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=20261218pindah5"></script><script src="app.js?v=20261216noa11y" defer></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=20261218tema29"></script><script src="app.js?v=20261218tema29" defer></script><script>/* Slideshow index autoplay tap next */
 <script><?php include 'admin_shell.php'; include 'wa_float.php'; ?></script><script src="drawer.js?v=20261218pindah5"></script></body>
 </html>

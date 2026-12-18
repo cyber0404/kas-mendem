@@ -1,0 +1,76 @@
+:root,html[data-tema=redup]{--bg:#0d2138;--bg2:#122c4a;--card:#fbfbf8;--card2:#f1f4f8;--teks:#16283c;--redup:#4a5d72;--garis:#c9d3de;--navy:#0e2440;--navy2:#16365e;--gold:#8a6d1f;--gold2:#c9a227;--input:#ffffff;--tabel:#ffffff;--tabel2:#eef3f8}
+html[data-tema=terang]{--bg:#f4efe4;--bg2:#faf6ec;--card:#fffdf6;--card2:#f7f0dd;--teks:#1c2b3a;--redup:#54626f;--garis:#ddd2b8;--navy:#12365e;--navy2:#1d4e82;--gold:#7a5c12;--gold2:#b8912a;--input:#fffef9;--tabel:#fffef9;--tabel2:#f6efdc}
+html[data-tema=gelap]{--bg:#060d18;--bg2:#0a1524;--card:#0e1d31;--card2:#13263f;--teks:#eef3f8;--redup:#a9bccd;--garis:#2a425e;--navy:#050b14;--navy2:#0d2138;--gold:#ffd97a;--gold2:#c9a227;--input:#0a1829;--tabel:#0c1a2c;--tabel2:#12263d}
+html body{background:var(--bg)!important;color:var(--teks)!important}
+html body .card,html body .modal-content,html body .list-group-item,html body .dropdown-menu{background:var(--card)!important;color:var(--teks)!important;border-color:var(--garis)!important}
+html body .card-header{background:var(--navy)!important;color:#f4f7fb!important;border-color:var(--garis)!important}
+html body .text-muted,html body .form-text,html body small{color:var(--redup)!important}
+html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:var(--teks)}
+html body .card-header h1,html body .card-header h2,html body .card-header h3,html body .card-header h4{color:#f4f7fb!important}
+html body a{color:var(--navy2)}html[data-tema=gelap] body a{color:#9fc7f2}
+html body .table{--bs-table-bg:var(--tabel);--bs-table-striped-bg:var(--tabel2);--bs-table-color:var(--teks);color:var(--teks)!important;border-color:var(--garis)!important}
+html body .table>:not(caption)>*>*{background:var(--tabel)!important;color:var(--teks)!important;border-color:var(--garis)!important}
+html body .table-striped>tbody>tr:nth-of-type(odd)>*{background:var(--tabel2)!important}
+html body .table thead th{background:var(--navy)!important;color:#f4f7fb!important}
+html body .form-control,html body .form-select,html body input,html body select,html body textarea{background:var(--input)!important;color:var(--teks)!important;border-color:var(--garis)!important}
+html body .form-control::placeholder,html body input::placeholder{color:var(--redup)!important;opacity:1}
+html body .btn-primary{background:var(--navy2)!important;border-color:var(--navy2)!important;color:#fff!important}
+html body .btn-outline-secondary,html body .btn-outline-primary{color:var(--teks)!important;border-color:var(--garis)!important;background:var(--card)!important}
+html body .alert{background:var(--card2)!important;color:var(--teks)!important;border-color:var(--garis)!important}
+html body footer{color:var(--redup)!important}
+html body .badge-periode{background:var(--navy)!important;color:#ffd97a!important}
+#tema-pilih{display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--garis);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:1200}
+#tema-pilih button{border:0;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;background:transparent;color:var(--teks);cursor:pointer;min-height:36px}
+#tema-pilih button.aktif{background:var(--navy2);color:#fff}
+#tema-pilih.tema-melayang{position:fixed;left:12px;bottom:12px}
+@media print{html body{background:#fff!important;color:#000!important}#tema-pilih{display:none!important}html body .card,html body .table>:not(caption)>*>*{background:#fff!important;color:#000!important}}
+html body .table{color:var(--teks)!important;border-color:var(--garis)!important}
+html body .table>:not(caption)>*>*{background:var(--tabel)!important;color:var(--teks)!important;border-color:var(--garis)!important}
+html body .table-striped>tbody>tr:nth-of-type(odd)>*{background:var(--tabel2)!important}
+html body .table thead th{background:var(--navy)!important;color:#f4f7fb!important}
+html body .form-control,html body .form-select,html body input,html body select,html body textarea{background:var(--input)!important;color:var(--teks)!important;border-color:var(--garis)!important}
+html body .form-control::placeholder,html body input::placeholder{color:var(--redup)!important;opacity:1}
+html body .btn-primary{background:var(--navy2)!important;border-color:var(--navy2)!important;color:#fff!important}
+html body .btn-outline-secondary,html body .btn-outline-primary{color:var(--teks)!important;border-color:var(--garis)!important;background:var(--card)!important}
+html body .alert{background:var(--card2)!important;color:var(--teks)!important;border-color:var(--garis)!important}
+html body .badge-periode{background:var(--navy)!important;color:#ffd97a!important}
+#tema-pilih{display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--garis);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:1200}
+#tema-pilih button{border:0;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;background:transparent;color:var(--teks);cursor:pointer;min-height:36px}
+#tema-pilih button.aktif{background:var(--navy2);color:#fff}
+#tema-pilih.tema-melayang{position:fixed;left:12px;bottom:12px}
+@media print{html body{background:#fff!important;color:#000!important}#tema-pilih{display:none!important}html body .card,html body .table>:not(caption)>*>*{background:#fff!important;color:#000!important}}
+html[data-tema] body,html[data-tema] body main,html[data-tema] body .container,html[data-tema] body .container-fluid{background:var(--bg)!important;background-image:none!important;color:var(--teks)!important}
+#tema-pilih{width:auto!important}#tema-pilih button{width:auto!important;flex:0 0 auto!important}
+html[data-tema=terang] body nav,html[data-tema=terang] body header{background:var(--navy)!important}
+html[data-tema=gelap] body nav,html[data-tema=gelap] body header{background:#03080f!important}
+html[data-tema] body,html[data-tema] body main,html[data-tema] body .container,html[data-tema] body .container-fluid{background:var(--bg)!important;background-image:none!important;color:var(--teks)!important}
+#tema-pilih{width:auto!important}#tema-pilih button{width:auto!important;flex:0 0 auto!important}
+html[data-tema] body::before,html[data-tema] body::after{background:var(--bg)!important;background-image:none!important}
+#tema-pilih>button{width:auto!important;min-width:0!important}
+html[data-tema]{background:var(--bg)!important}
+html[data-tema] body>*{background-color:transparent}
+html[data-tema] .container,html[data-tema] .container-fluid,html[data-tema] main,html[data-tema] section{background:var(--bg)!important;background-image:none!important}
+html[data-tema] .wrap,html[data-tema] body>div{background:var(--bg)!important;background-image:none!important;color:var(--teks)!important}
+/* tema20: galeri index slide saja + kontras teks di latar */
+html.tema-index .ms-dots,html.tema-index .ms-thumbs{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}
+html[data-tema=redup]{--teksbg:#dbe7f3;--mutedbg:#b9c9da}
+html[data-tema=gelap]{--teksbg:#e6eef6;--mutedbg:#aebfd2}
+html[data-tema=terang]{--teksbg:#24384c;--mutedbg:#54687c}
+html[data-tema] body{color:var(--teksbg)!important}
+html[data-tema] .card,html[data-tema] .modal-content,html[data-tema] .list-group-item{color:var(--teks)!important}
+html[data-tema] .text-muted{color:var(--mutedbg)!important}
+html[data-tema] .card .text-muted,html[data-tema] .modal-content .text-muted{color:var(--redup)!important}
+html[data-tema] h1,html[data-tema] h2,html[data-tema] h3,html[data-tema] h4{color:var(--teksbg)!important}
+html[data-tema] .card h1,html[data-tema] .card h2,html[data-tema] .card h3,html[data-tema] .card h4,html[data-tema] .card-header h1,html[data-tema] .card-header h2,html[data-tema] .card-header h3{color:inherit!important}
+html[data-tema] .badge-periode{background:#0b2a4a!important;color:#ffd97a!important;border:1px solid #c9a227!important;font-weight:700!important}
+html[data-tema] .card h1,html[data-tema] .card h2,html[data-tema] .card h3,html[data-tema] .card h4{color:var(--teks)!important}
+html[data-tema=terang] .mendem-home-slide{background:var(--card)!important}
+html[data-tema=terang] .hero-banner{background:var(--card)!important;color:var(--teks)!important}
+html[data-tema=gelap] .hero-banner{background:var(--card)!important;color:var(--teks)!important}
+html[data-tema] .hero-banner h1,html[data-tema] .hero-banner h2,html[data-tema] .hero-banner h3{color:inherit!important}
+html[data-tema=redup] .hero-banner h1,html[data-tema=redup] .hero-banner h2,html[data-tema=redup] .hero-banner h3{color:#f4f7fb!important}
+html[data-tema] [class*=marquee],html[data-tema] [class*=ticker],html[data-tema] .running-text{color:var(--teksbg)!important}
+html[data-tema=redup]{--tabel:#122a44;--tabel2:#0e2440;--input:#122a44}
+html[data-tema=gelap]{--tabel:#0e1d31;--tabel2:#0a1728;--input:#0e1d31}
+html[data-tema] .table td,html[data-tema] table td{color:var(--teksbg)!important}
+html[data-tema=terang] .table td,html[data-tema=terang] table td{color:#1c2b3a!important}

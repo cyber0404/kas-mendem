@@ -126,7 +126,7 @@ $listBansos = $stmtBansos->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="id">
-<head>
+<head><link rel="stylesheet" href="tema.css?v=20261218tema29"><script src="tema.js?v=20261218tema29"></script>
     <meta charset="UTF-8">
     <meta name="description" content="Transparansi kas dan bantuan sosial warga Dusun Mendem."><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Transparansi Kas & Bansos - <?= htmlspecialchars((string)($cfg['nama_dusun'] ?? '')) ?></title>
@@ -245,12 +245,12 @@ $listBansos = $stmtBansos->fetchAll();
 
 <div class="container mb-5">
     <form method="GET" class="row g-2 align-items-center mb-4 bg-white p-3 rounded shadow-sm">
-        <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?>
+        <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><style>body .ms-wrap .ms-dots,body .ms-wrap .ms-thumbs{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}.badge-periode{background:#0b2a4a!important;color:#ffd97a!important;border:1px solid #c9a227!important;font-weight:700}</style><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?>
 </form>
     <div class="card mb-4" id="cek-kk">
         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span><i class="bi bi-search"></i> Cek Status Pembayaran Kas Warga</span>
-            <span class="badge border text-light"><?= htmlspecialchars($namaBulan[$bulanPilih] ?? '') ?> <?= (int)$tahunPilih ?></span>
+            <span class="badge badge-periode"><?= htmlspecialchars($namaBulan[$bulanPilih] ?? '') ?> <?= (int)$tahunPilih ?></span>
         </div>
         <div class="card-body">
             <p class="text-muted small mb-3">Status pembayaran kas warga per RT pada periode terpilih. Gunakan kotak cari di masing-masing RT untuk menyaring nama kepala KK atau No KK termasking di RT itu saja.</p>
@@ -368,7 +368,7 @@ $listBansos = $stmtBansos->fetchAll();
 </footer>
 
 <script src="assets/bootstrap.bundle.min.js?v=8"></script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261216noa11y" defer></script><script src="shell.js?v=20261218pindah5"></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261218tema29" defer></script><script src="shell.js?v=20261218tema29"></script><script>/* Slideshow index autoplay tap next */
 (function(){function init(){var el=document.getElementById("carouselKegiatan");if(!el||el.dataset.slideOn)return;var items=Array.prototype.slice.call(el.querySelectorAll(".carousel-item"));if(items.length<2)return;el.dataset.slideOn="1";el.removeAttribute("data-bs-ride");var i=0;items.forEach(function(x,k){if(x.classList.contains("active"))i=k;});var inds=Array.prototype.slice.call(el.querySelectorAll(".carousel-indicators button"));var timer=null;
 function show(n){i=((n%items.length)+items.length)%items.length;items.forEach(function(x,k){x.classList.toggle("active",k===i);x.style.display=k===i?"block":"none";});inds.forEach(function(b,k){b.classList.toggle("active",k===i);});}
 function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){show(i+1);},3500);}

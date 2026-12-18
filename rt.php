@@ -82,7 +82,7 @@ if ($user) {
 ?>
 <!DOCTYPE html>
 <html lang="id">
-<head>
+<head><link rel="stylesheet" href="tema.css?v=20261218tema29"><script src="tema.js?v=20261218tema29"></script>
     <meta charset="UTF-8">
     <meta name="description" content="Transparansi kas dan bantuan sosial warga Dusun Mendem."><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Panel Petugas RT <?= htmlspecialchars($rtSaya ?? '') ?></title>
@@ -324,5 +324,5 @@ function filterTabelKK() {
     });
 }
 </script>
-<?php include __DIR__.'/statistik_rt.php';?><footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261216noa11y" defer></script><script src="shell.js?v=20261218pindah5"></script><?php include 'admin_shell.php'; include 'wa_float.php'; ?><script src="drawer.js?v=20261216menu53"></script></body>
+<?php include __DIR__.'/statistik_rt.php';?><footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261218tema29" defer></script><script src="shell.js?v=20261218tema29"></script><?php include 'admin_shell.php'; include 'wa_float.php'; ?><script src="drawer.js?v=20261216menu53"></script></body>
 </html>

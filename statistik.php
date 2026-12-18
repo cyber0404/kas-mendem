@@ -241,7 +241,7 @@ function st_columns(array $rows, bool $rupiah = false): void {
 ?>
 <!doctype html>
 <html lang="id">
-<head>
+<head><link rel="stylesheet" href="tema.css?v=20261218tema29"><script src="tema.js?v=20261218tema29"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistik Warga - Dusun Mendem</title>
@@ -429,6 +429,6 @@ function st_columns(array $rows, bool $rupiah = false): void {
     <p class="stat-note">Catatan: jiwa dihitung dari anggota KK berstatus aktif/hidup; KK dihitung dari KK berstatus aktif. Kategori “Belum terisi” ditampilkan apa adanya agar petugas tahu data yang perlu dilengkapi, bukan disembunyikan.</p>
   </section>
 </main>
-<script src="shell.js?v=20261218pindah5"></script>
+<script src="shell.js?v=20261218tema29"></script>
 </body>
 </html>
