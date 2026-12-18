@@ -74,3 +74,12 @@ html[data-tema=redup]{--tabel:#122a44;--tabel2:#0e2440;--input:#122a44}
 html[data-tema=gelap]{--tabel:#0e1d31;--tabel2:#0a1728;--input:#0e1d31}
 html[data-tema] .table td,html[data-tema] table td{color:var(--teksbg)!important}
 html[data-tema=terang] .table td,html[data-tema=terang] table td{color:#1c2b3a!important}
+/* nav30: semua menu desktop terjangkau + marquee kontras */
+#shell-topbar,nav{height:auto!important;max-height:none!important;overflow:visible!important;flex-wrap:wrap!important}
+#shell-topbar a,nav a{display:inline-flex!important;visibility:visible!important;opacity:1!important;white-space:nowrap!important;font-size:15px!important;padding:6px 8px!important}
+html[data-tema=terang] .running,html[data-tema=terang] .marquee,html[data-tema=terang] .running *,html[data-tema=terang] .marquee *{color:#16324f!important;font-weight:700!important}
+html[data-tema=gelap] .running,html[data-tema=gelap] .marquee,html[data-tema=gelap] .running *,html[data-tema=gelap] .marquee *,html[data-tema=redup] .running,html[data-tema=redup] .marquee,html[data-tema=redup] .running *,html[data-tema=redup] .marquee *{color:#ffd97a!important;font-weight:700!important}
+html[data-tema] small,html[data-tema] .small{color:var(--mutedbg)!important}
+html[data-tema] .card small,html[data-tema] .card .small{color:var(--redup)!important}
+html[data-tema=terang] .running-wrap,html[data-tema=terang] .running-wrap *{color:#16324f!important;font-weight:700!important}
+html[data-tema=gelap] .running-wrap,html[data-tema=gelap] .running-wrap *,html[data-tema=redup] .running-wrap,html[data-tema=redup] .running-wrap *{color:#ffd97a!important;font-weight:700!important}

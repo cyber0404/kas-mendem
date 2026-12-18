@@ -1,5 +1,5 @@
 <?php
-$standalone=empty($GLOBALS['pdo']);if($standalone){require_once __DIR__.'/admin_layout.php';echo '<!doctype html><html lang="id"><head><link rel="stylesheet" href="tema.css?v=20261218tema29"><script src="tema.js?v=20261218tema29"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Statistik RT</title><link rel="stylesheet" href="app.css?v=20261216menu53"></head><body><main><h1>Statistik RT</h1>';}
+$standalone=empty($GLOBALS['pdo']);if($standalone){require_once __DIR__.'/admin_layout.php';echo '<!doctype html><html lang="id"><head><link rel="stylesheet" href="tema.css?v=20261218tema32"><script src="tema.js?v=20261218tema32"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Statistik RT</title><link rel="stylesheet" href="app.css?v=20261216menu53"></head><body><main><h1>Statistik RT</h1>';}
 
 try{$pdo=$GLOBALS['pdo']??$pdo;
 $base=['015','016','017'];$data=[];foreach($base as $r)$data[$r]=['rt'=>$r,'kk'=>0,'jiwa'=>0,'masuk'=>0,'sudah'=>0];
@@ -14,4 +14,4 @@ foreach($data as $r){$belum=max(0,$r['kk']-$r['sudah']);echo '<div style="paddin
 echo '</div></section>';
 }catch(Throwable $e){}
 
-if(!empty($standalone))echo '</main><script src="shell.js?v=20261218tema29"></script><script src="app.js?v=20261218tema29"></script><script src="drawer.js?v=20261216menu53"></script></body></html>';
+if(!empty($standalone))echo '</main><script src="shell.js?v=20261218tema32"></script><script src="app.js?v=20261218tema32"></script><script src="drawer.js?v=20261216menu53"></script></body></html>';
