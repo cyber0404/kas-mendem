@@ -247,56 +247,58 @@ $listBansos = $stmtBansos->fetchAll();
     <form method="GET" class="row g-2 align-items-center mb-4 bg-white p-3 rounded shadow-sm">
         <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?>
 </form>
-<div id="cek-kk" class="card shadow-sm border-0 mb-4">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <span class="fw-bold">Cek Status Pembayaran Kas Warga (<?= namaBulan($bulanPilih) ?> <?= $tahunPilih ?>)</span>
-            <form method="GET" action="#cek-kk" class="d-flex gap-2">
-                <input type="hidden" name="bulan" value="<?= $bulanPilih ?>">
-                <input type="hidden" name="tahun" value="<?= $tahunPilih ?>">
-                <input type="text" name="cari_kk" class="form-control form-control-sm" placeholder="Cari nama kepala KK / RT..." value="<?= htmlspecialchars((string)($cariKK ?? '')) ?>">
-                <button class="btn btn-primary btn-sm">Cari</button>
-            </form>
+    <div class="card mb-4" id="cek-kk">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span><i class="bi bi-search"></i> Cek Status Pembayaran Kas Warga</span>
+            <span class="badge text-bg-light border"><?= htmlspecialchars($namaBulan[$bulanPilih] ?? '') ?> <?= (int)$tahunPilih ?></span>
         </div>
-        <div class="card-body table-responsive" style="max-height: 360px; overflow-y: auto;">
-            <table class="table table-sm table-bordered table-hover align-middle mb-0 small">
-                <thead class="table-light">
-                    <tr>
-                        <th>RT</th>
-                        <th>No. KK</th>
-                        <th>Kepala Keluarga</th>
-                        <th>Kondisi & Status</th>
-                        <th class="text-end">Nominal</th>
-                        <th class="text-center">Status Bulan Ini</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (empty($listWargaIuran)): ?>
-                        <tr><td colspan="6" class="text-center text-muted">Data KK tidak ditemukan.</td></tr>
-                    <?php else: foreach ($listWargaIuran as $wi):
-                        $sudahCatat = ($wi['nominal'] !== null);
-                    ?>
+        <div class="card-body">
+            <p class="text-muted small mb-3">Status pembayaran kas warga per RT pada periode terpilih. Gunakan kotak cari di masing-masing RT untuk menyaring nama kepala KK atau No KK termasking di RT itu saja.</p>
+            <?php foreach (['015','016','017'] as $rtCek):
+                $rowsRT = array_values(array_filter($listWargaIuran, function($r) use ($rtCek){ return str_pad(trim((string)($r['rt'] ?? '')),3,'0',STR_PAD_LEFT) === $rtCek; }));
+                usort($rowsRT, function($a,$b){ return strcasecmp((string)$a['nama_kepala'],(string)$b['nama_kepala']); });
+                $cariRT = trim((string)($_GET['cari_rt'.$rtCek] ?? ''));
+                $rowsTampil = $cariRT === '' ? $rowsRT : array_values(array_filter($rowsRT, function($r) use ($cariRT){ return stripos((string)$r['nama_kepala'],$cariRT)!==false || stripos(maskNomor($r['no_kk']),$cariRT)!==false; }));
+                $sudahRT = count(array_filter($rowsRT, function($r){ return $r['nominal'] !== null; }));
+                $belumRT = count($rowsRT) - $sudahRT;
+                $paramLain = [];
+                foreach (['015','016','017'] as $rtLain) { if ($rtLain !== $rtCek && trim((string)($_GET['cari_rt'.$rtLain] ?? '')) !== '') $paramLain['cari_rt'.$rtLain] = trim((string)$_GET['cari_rt'.$rtLain]); }
+                if (isset($_GET['bulan'])) $paramLain['bulan'] = (int)$_GET['bulan'];
+                if (isset($_GET['tahun'])) $paramLain['tahun'] = (int)$_GET['tahun'];
+            ?>
+            <section class="border rounded-3 p-3 mb-3" id="cek-rt-<?= $rtCek ?>" style="background:rgba(255,255,255,.35)">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <h3 class="h6 mb-0 fw-bold">RT <?= $rtCek ?> <span class="text-muted fw-normal">&middot; <?= count($rowsRT) ?> KK</span></h3>
+                    <span class="small"><span class="badge text-bg-success">Sudah Bayar <?= $sudahRT ?></span> <span class="badge text-bg-danger">Belum Bayar <?= $belumRT ?></span></span>
+                </div>
+                <form method="get" action="index.php#cek-rt-<?= $rtCek ?>" class="d-flex gap-2 mb-2" role="search">
+                    <?php foreach ($paramLain as $kParam => $vParam): ?><input type="hidden" name="<?= htmlspecialchars($kParam) ?>" value="<?= htmlspecialchars((string)$vParam) ?>"><?php endforeach; ?>
+                    <input type="text" name="cari_rt<?= $rtCek ?>" class="form-control form-control-sm" placeholder="Cari nama kepala KK / No KK di RT <?= $rtCek ?>..." value="<?= htmlspecialchars($cariRT) ?>" aria-label="Cari di RT <?= $rtCek ?>">
+                    <button class="btn btn-primary btn-sm flex-shrink-0" type="submit">Cari</button>
+                    <?php if ($cariRT !== ''): ?><a class="btn btn-outline-secondary btn-sm flex-shrink-0" href="index.php<?= $paramLain ? '?'.htmlspecialchars(http_build_query($paramLain)) : '' ?>#cek-rt-<?= $rtCek ?>">Reset</a><?php endif; ?>
+                </form>
+                <div class="table-responsive" style="max-height:420px;overflow:auto">
+                <table class="table table-sm table-striped align-middle mb-0">
+                    <thead><tr><th>No KK</th><th>Kepala Keluarga</th><th>Kategori</th><th class="text-end">Nominal</th><th>Status</th></tr></thead>
+                    <tbody>
+                    <?php foreach ($rowsTampil as $w): ?>
                         <tr>
-                            <td class="text-center fw-bold">RT <?= htmlspecialchars((string)($wi['rt'] ?? '')) ?></td>
-                            <td class="font-monospace"><?= maskNomor($wi['no_kk']) ?></td>
-                            <td class="fw-semibold"><?= htmlspecialchars((string)($wi['nama_kepala'] ?? '')) ?></td>
-                            <td>
-                                <span class="badge bg-light text-dark border"><?= htmlspecialchars((string)($wi['kategori_ekonomi'] ?? '')) ?></span>
-                                <?php if ($wi['status_warga'] !== 'Aktif'): ?>
-                                    <span class="badge bg-danger"><?= htmlspecialchars((string)($wi['status_warga'] ?? '')) ?></span>
-                                <?php endif; ?>
-                            </td>
-                            <td class="text-end fw-bold"><?= $sudahCatat ? rupiah($wi['nominal']) : '-' ?></td>
-                            <td class="text-center">
-                                <?php if ($sudahCatat): ?>
-                                    <span class="badge bg-success">Sudah Bayar ke RT<?php if (($wi['status_setor'] ?? '') !== 'Di RT' && !empty($wi['status_setor'])): ?> (<?= htmlspecialchars((string)$wi['status_setor']) ?>)<?php endif; ?></span>
-                                <?php else: ?>
-                                    <span class="badge bg-secondary">Belum Bayar</span>
-                                <?php endif; ?>
-                            </td>
+                            <td class="font-monospace"><?= htmlspecialchars(maskNomor($w['no_kk'])) ?></td>
+                            <td><?= htmlspecialchars($w['nama_kepala']) ?></td>
+                            <td><?= htmlspecialchars($w['kategori'] ?? '-') ?></td>
+                            <td class="text-end"><?= $w['nominal'] !== null ? rupiah($w['nominal']) : '-' ?></td>
+                            <td><?php if ($w['nominal'] !== null): ?><span class="badge text-bg-success">Sudah Bayar ke RT</span><?php if (!empty($w['status_setor']) && $w['status_setor'] !== 'Di RT'): ?> <span class="badge text-bg-info"><?= htmlspecialchars($w['status_setor']) ?></span><?php endif; ?><?php else: ?><span class="badge text-bg-danger">Belum Bayar</span><?php endif; ?></td>
                         </tr>
-                    <?php endforeach; endif; ?>
-                </tbody>
-            </table>
+                    <?php endforeach; ?>
+                    <?php if (!$rowsTampil): ?>
+                        <tr><td colspan="5" class="text-center text-muted py-3">Tidak ada KK di RT <?= $rtCek ?> yang cocok dengan pencarian &quot;<?= htmlspecialchars($cariRT) ?>&quot;. <a href="index.php<?= $paramLain ? '?'.htmlspecialchars(http_build_query($paramLain)) : '' ?>#cek-rt-<?= $rtCek ?>">Tampilkan semua RT <?= $rtCek ?></a></td></tr>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+                </div>
+            </section>
+            <?php endforeach; ?>
+            <div class="text-muted small">Iuran kas warga: <?= rupiah($nominalIuran) ?> per KK per bulan.</div>
         </div>
     </div>
 
