@@ -14,7 +14,7 @@ function lw_balita_stats(PDO $pdo){
     $out=['total'=>0,'laki'=>0,'perempuan'=>0,'per_rt'=>[],'kelompok'=>['0-11 bulan'=>0,'12-23 bulan'=>0,'24-59 bulan'=>0]];
     foreach(lw_rt_list() as $rt)$out['per_rt'][$rt]=0;
     try{
-        $sql="SELECT LPAD(COALESCE(k.rt,''),3,'0') AS rt,a.jk,TIMESTAMPDIFF(MONTH,a.tgl_lahir,CURDATE()) AS umur_bulan FROM anggota_kk a LEFT JOIN kk_warga k ON k.no_kk=a.no_kk WHERE a.tgl_lahir IS NOT NULL AND TIMESTAMPDIFF(MONTH,a.tgl_lahir,CURDATE()) BETWEEN 0 AND 59";
+        $sql="SELECT LPAD(COALESCE(k.rt,''),3,'0') AS rt,a.jenis_kelamin AS jk,TIMESTAMPDIFF(MONTH,a.tgl_lahir,CURDATE()) AS umur_bulan FROM anggota_kk a LEFT JOIN kk k ON k.no_kk=a.no_kk AND (k.status_warga IS NULL OR k.status_warga='' OR LOWER(k.status_warga)='aktif') WHERE a.tgl_lahir IS NOT NULL AND TIMESTAMPDIFF(MONTH,a.tgl_lahir,CURDATE()) BETWEEN 0 AND 59";
         foreach($pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC) as $r){
             $out['total']++;
             if(isset($out['per_rt'][$r['rt']]))$out['per_rt'][$r['rt']]++;

@@ -429,6 +429,6 @@ function st_columns(array $rows, bool $rupiah = false): void {
     <p class="stat-note">Catatan: jiwa dihitung dari anggota KK berstatus aktif/hidup; KK dihitung dari KK berstatus aktif. Kategori “Belum terisi” ditampilkan apa adanya agar petugas tahu data yang perlu dilengkapi, bukan disembunyikan.</p>
   </section>
 </main>
-<script src="shell.js?v=20261218statistik1"></script>
+<script src="shell.js?v=20261218pindah5"></script>
 </body>
 </html>
