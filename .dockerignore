@@ -1,0 +1,9 @@
+.git
+config.php
+.env
+uploads/
+*.bak*
+backup-*/
+*.log
+*.tgz
+*.zip
