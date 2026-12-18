@@ -250,7 +250,7 @@ $listBansos = $stmtBansos->fetchAll();
     <div class="card mb-4" id="cek-kk">
         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span><i class="bi bi-search"></i> Cek Status Pembayaran Kas Warga</span>
-            <span class="badge text-bg-light border"><?= htmlspecialchars($namaBulan[$bulanPilih] ?? '') ?> <?= (int)$tahunPilih ?></span>
+            <span class="badge border text-light"><?= htmlspecialchars($namaBulan[$bulanPilih] ?? '') ?> <?= (int)$tahunPilih ?></span>
         </div>
         <div class="card-body">
             <p class="text-muted small mb-3">Status pembayaran kas warga per RT pada periode terpilih. Gunakan kotak cari di masing-masing RT untuk menyaring nama kepala KK atau No KK termasking di RT itu saja.</p>
@@ -298,7 +298,7 @@ $listBansos = $stmtBansos->fetchAll();
                 </div>
             </section>
             <?php endforeach; ?>
-            <div class="text-muted small">Iuran kas warga: <?= rupiah($nominalIuran) ?> per KK per bulan.</div>
+            <div class="text-muted small">Iuran kas warga: <?= rupiah((int)($cfg['nominal_iuran_default'] ?? 10000)) ?> per KK per bulan.</div>
         </div>
     </div>
 
