@@ -104,3 +104,11 @@ var m=document.querySelector('.mq-tema-menu');if(!m)return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ringkas);else ringkas();
 setTimeout(ringkas,900);setTimeout(ringkas,2200);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mq-tema-ikon'))setTimeout(ringkas,0);});})();
+;/* Paksa dropdown HP ringkas berkala, desktop tidak diubah */
+(function(){function paksa(){
+if(!window.matchMedia('(max-width:768px)').matches)return;
+document.querySelectorAll('.mq-tema-menu').forEach(function(m){
+m.style.cssText+=';width:160px!important;min-width:160px!important;max-width:160px!important;height:auto!important;min-height:0!important;max-height:152px!important;padding:6px!important;gap:4px!important;box-sizing:border-box!important';
+m.querySelectorAll('button').forEach(function(b){b.style.cssText+=';display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important;padding:0 12px!important;font-size:15px!important;line-height:44px!important;box-sizing:border-box!important';});});}
+var n=0;var iv=setInterval(function(){paksa();if(++n>20)clearInterval(iv);},500);
+document.addEventListener('click',function(){setTimeout(paksa,0);setTimeout(paksa,300);});})();
