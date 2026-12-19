@@ -86,3 +86,7 @@ st.textContent='html[data-tema] .mq-tema-picker .mq-tema-menu button{color:#fff!
 (function(){var st=document.createElement('style');
 st.textContent='html[data-tema] .mq-tema-picker{height:48px!important;max-height:48px!important;width:48px!important;overflow:visible!important}'+'html[data-tema] .mq-tema-picker>.mq-tema-menu{position:absolute!important;top:52px!important;right:0!important}';
 (document.head||document.documentElement).appendChild(st);})();
+;/* Tombol menu tema 44px */
+(function(){var st=document.createElement('style');
+st.textContent='html[data-tema] .mq-tema-picker>.mq-tema-menu{height:auto!important;max-height:160px!important}'+'html[data-tema] .mq-tema-picker .mq-tema-menu button{height:44px!important;max-height:44px!important;min-height:44px!important;flex:0 0 44px!important;padding:0 14px!important}';
+(document.head||document.documentElement).appendChild(st);})();
