@@ -43,3 +43,13 @@ services:
 ```
 
 Lalu jalankan `docker compose up -d --build kas-warga-web` dan periksa `docker exec kas-warga-web php -m | grep -i pdo` harus menampilkan `pdo_mysql`. Jangan memasukkan `config.php`, password database, token, atau data warga ke image/repo; berkas tersebut sudah dikecualikan lewat `.gitignore` dan `.dockerignore`.
+
+## Instal ulang terverifikasi 19 Desember 2026
+
+1. Clone repo `cyber0404/kas-mendem` branch `main`.
+2. Buat database MariaDB kosong dan user database khusus.
+3. Import `skema.sql` (35 tabel, struktur saja, tanpa data warga) ke database kosong.
+4. Salin `config.example.php` menjadi `config.php`, lalu isi `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` lewat environment atau ubah nilai default di `config.php`. Jangan commit `config.php`.
+5. Docker/CasaOS: build image dari `Dockerfile` repo (PHP 8.2 Apache + `pdo_mysql` + `mysqli`), mount folder aplikasi ke `/var/www/html`, hubungkan ke jaringan MariaDB, dan pastikan `uploads/` dapat ditulis web server.
+6. Buka halaman utama dan `login.php`; login akun awal `kadus`, segera ganti password, lalu lengkapi Pengaturan.
+7. Pulihkan data produksi hanya dari backup terverifikasi: dump database + arsip file yang memuat `config.php` dan `uploads/`. Jangan restore ke produksi sebelum uji di database sementara.

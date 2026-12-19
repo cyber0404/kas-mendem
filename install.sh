@@ -37,10 +37,12 @@ mkdir -p "$DIR/uploads/slideshow" "$DIR/uploads/sponsor"
 if [ ! -f "$DIR/config.php" ]; then
   DB_PASS="$(openssl rand -hex 16)"
   mysql -e "CREATE DATABASE IF NOT EXISTS \`$DB_NAME\`; CREATE USER IF NOT EXISTS '$DB_USER'@'localhost' IDENTIFIED BY '$DB_PASS'; ALTER USER '$DB_USER'@'localhost' IDENTIFIED BY '$DB_PASS'; GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'localhost'; FLUSH PRIVILEGES;"
-  printf '%s\n' '<?php' "\$dbHost=\"localhost\"; \$dbName=\"$DB_NAME\"; \$dbUser=\"$DB_USER\"; \$dbPass=\"$DB_PASS\";" > "$DIR/config.php"
+  cp "$DIR/config.example.php" "$DIR/config.php"
+sed -i "s/kas-warga-db/localhost/; s/db_kas_warga/$DB_NAME/; s/admin_desa/$DB_USER/; s/GANTI_PASSWORD_DATABASE/$DB_PASS/" "$DIR/config.php"
 else
   echo "config.php lama dipertahankan (database dan password tidak diubah)."
   mysql -e "CREATE DATABASE IF NOT EXISTS \`$DB_NAME\`;"
+mysql "$DB_NAME" < "$DIR/skema.sql"
 fi
 
 echo "[4/5] Mengatur izin folder uploads..."
