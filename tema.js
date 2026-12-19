@@ -78,3 +78,7 @@ ikon.setAttribute('aria-expanded',buka?'true':'false');return;}
 if(!p.contains(e.target)){p.classList.remove('buka');
 var i=p.querySelector('.mq-tema-ikon');
 if(i)i.setAttribute('aria-expanded','false');}});
+;/* Warna menu tema kontras */
+(function(){var st=document.createElement('style');
+st.textContent='html[data-tema] .mq-tema-picker .mq-tema-menu button{color:#fff!important;background:transparent!important}'+'html[data-tema] .mq-tema-picker .mq-tema-menu button[aria-pressed="true"]{background:#c4901a!important;color:#fff!important}'+'html[data-tema] .mq-tema-picker>.mq-tema-ikon{background:#082f29!important;color:#fff!important}';
+(document.head||document.documentElement).appendChild(st);})();
