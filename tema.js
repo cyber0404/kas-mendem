@@ -35,5 +35,6 @@ wrap.appendChild(b);
 document.body.appendChild(wrap);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buatPemilih);else buatPemilih();
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button[data-tema]'):null;if(b){terapkan(b.getAttribute('data-tema'),true);}});
 window.addEventListener('storage',function(e){if(e.key===K)terapkan(baca(),false);});
 })();

@@ -299,3 +299,24 @@ html[data-tema] body .pusat-shortcuts a[href],html[data-tema] body [class*="shor
 .ms-dots,.ms-thumbs,[aria-label="Pilih foto"],[aria-label="Thumbnail foto"]{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}
 
 @media(min-width:701px) and (max-width:1150px){html[data-tema] body .navbar-nav{gap:.15rem!important}html[data-tema] body .navbar-nav .nav-link{font-size:.92rem!important;padding:.35rem .45rem!important;white-space:nowrap}}
+html[data-tema] body #shell-sidebar{background:var(--nav-bg)!important;color:var(--nav-text)!important;border-color:var(--border)!important}
+html[data-tema] body #shell-sidebar a,html[data-tema] body #shell-sidebar a *{color:var(--nav-text)!important;background:transparent!important}
+html[data-tema] body #shell-sidebar a:hover,html[data-tema] body #shell-sidebar a:focus{background:var(--surface2)!important;color:var(--text)!important}
+html[data-tema] body #shell-back,html[data-tema] body #shell-menu,html[data-tema] body #shell-theme,html[data-tema] body #shell-search{background:var(--nav-bg)!important;color:var(--nav-text)!important;border-color:var(--border)!important}
+html[data-tema] body #shell-topbar a{color:var(--nav-text)!important}
+html[data-tema=terang] body #shell-sidebar,html[data-tema=terang] body #shell-back,html[data-tema=terang] body #shell-menu{background:var(--surface)!important;color:var(--text)!important}
+html[data-tema=terang] body #shell-sidebar a,html[data-tema=terang] body #shell-sidebar a *,html[data-tema=terang] body #shell-back,html[data-tema=terang] body #shell-menu{color:var(--text)!important}
+html[data-tema] body #menu-admin{background:var(--surface)!important;color:var(--text)!important}
+html[data-tema] body #menu-admin a{background:var(--surface2)!important;color:var(--text)!important}
+html[data-tema] body #menu-admin div,html[data-tema] body #menu-admin span{color:var(--text)!important}
+html[data-tema] body #admDrawer{background:var(--surface)!important;color:var(--text)!important}
+html[data-tema] body #admDrawer a{background:var(--surface2)!important;color:var(--text)!important}
+html[data-tema] body #admDrawer h4,html[data-tema] body #admDrawer div{color:var(--text)!important;background:transparent!important}
+html[data-tema] body .admdrawer{background:var(--surface)!important;color:var(--text)!important}
+html[data-tema] body .admdrawer a{background:var(--surface2)!important;color:var(--text)!important}
+html[data-tema] body .admdrawer h4,html[data-tema] body .admdrawer div{color:var(--text)!important;background:transparent!important}
+html[data-tema] body header,html[data-tema] body .hero,html[data-tema] body .kepala,html[data-tema] body .page-head,html[data-tema] body .admin-hero{background:var(--surface)!important;color:var(--text)!important}
+html[data-tema] body header h1,html[data-tema] body header h2,html[data-tema] body header p,html[data-tema] body .hero h1,html[data-tema] body .hero p{color:var(--text)!important}
+@media(max-width:1150px){html[data-tema] body .navbar-nav{flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:.15rem!important;padding-bottom:.25rem}html[data-tema] body .navbar-nav .nav-link{white-space:nowrap!important;font-size:.88rem!important;padding:.35rem .45rem!important}html[data-tema] body .navbar-collapse{display:block!important}}
+@media(max-width:1150px){html[data-tema] body .site-nav,html[data-tema] body .menu-nav,html[data-tema] body .cyber-nav{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important}html[data-tema] body .site-nav a,html[data-tema] body .menu-nav a,html[data-tema] body .cyber-nav a{white-space:nowrap!important;font-size:.88rem!important;padding:.35rem .45rem!important}}
+@media(max-width:1150px){html[data-tema] body nav{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;scrollbar-width:thin}html[data-tema] body nav a{white-space:nowrap!important;flex:0 0 auto!important}}

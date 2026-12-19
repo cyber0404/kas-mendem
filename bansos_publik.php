@@ -165,7 +165,7 @@ $listBansos = $stmtBansos->fetchAll();
             100% { transform: translate3d(-100%, 0, 0); }
         }
     </style>
-<style>html{scroll-padding-top:90px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}@media(max-width:640px){body{font-size:15px}.btn,button{min-height:40px}}</style><link rel=icon href=logo-final.png?v=mendem10 type=image/svg+xml><link rel=stylesheet href=assets/polish.css?v=20261214alert><link rel="stylesheet" href="app.css?v=20261216menu53"><meta name="theme-color" content="#12263f"><link rel="icon" type="image/png" href="logo-final.png?v=mendem10"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=mendem10"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=mendem10"><link rel="manifest" href="manifest.webmanifest?v=mendem10"><link rel="stylesheet" href="tema.css?v=20261219s"><script src="tema.js?v=20261219s"></script></head><body class="bg-light">
+<style>html{scroll-padding-top:90px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}@media(max-width:640px){body{font-size:15px}.btn,button{min-height:40px}}</style><link rel=icon href=logo-final.png?v=mendem10 type=image/svg+xml><link rel=stylesheet href=assets/polish.css?v=20261214alert><link rel="stylesheet" href="app.css?v=20261216menu53"><meta name="theme-color" content="#12263f"><link rel="icon" type="image/png" href="logo-final.png?v=mendem10"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=mendem10"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=mendem10"><link rel="manifest" href="manifest.webmanifest?v=mendem10"><link rel="stylesheet" href="tema.css?v=20261219z3"><script src="tema.js?v=20261219z3"></script></head><body class="bg-light">
 
 
 <div class="hero"><div class="container"><span class="hero-badge">KAS &amp; TRANSPARANSI</span><h1>Penerima Bantuan Sosial</h1><p>Transparansi daftar penerima bantuan sosial. Saring jenis bantuan atau ketik nama/RT, hasil langsung tersaring.</p></div></div>
@@ -253,6 +253,6 @@ $listBansos = $stmtBansos->fetchAll();
 
 <script src="assets/bootstrap.bundle.min.js?v=8"></script>
 <script>(function(){var s=document.querySelector('select[name="jenis_bantuan"]'),q=document.querySelector('input[name="cari_bansos"]');if(!q)return;function f(){var j=(s?s.value:'').toLowerCase(),t=q.value.toLowerCase().trim();document.querySelectorAll('#bansos tbody tr').forEach(function(r){var x=r.textContent.toLowerCase();r.style.display=(!j||x.indexOf(j)>-1)&&(!t||x.indexOf(t)>-1)?'':'none';});}q.addEventListener('input',f);if(s)s.addEventListener('change',f);})();</script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=20261219l"></script><script src="app.js?v=20261219l" defer></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=20261219n"></script><script src="app.js?v=20261219l" defer></script><script>/* Slideshow index autoplay tap next */
 <script><?php include 'admin_shell.php'; include 'wa_float.php'; ?></script><script src="drawer.js?v=20261218pindah5"></script></body>
 </html>

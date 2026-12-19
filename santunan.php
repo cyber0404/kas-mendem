@@ -13,7 +13,7 @@ $rows=$pdo->query('SELECT * FROM santunan ORDER BY tahun_hijriah DESC,rt,nama')-
 $kandidat=santunan_kandidat($pdo);
 $edit=null;if(isset($_GET['edit']))foreach($rows as $r)if((int)$r['id']===(int)$_GET['edit'])$edit=$r;
 function sel($name,$val,$opts){echo '<select name="'.$name.'">';foreach($opts as $o)echo '<option'.($o===$val?' selected':'').'>'.htmlspecialchars($o).'</option>';echo '</select>';}
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Santunan Halal Bihalal Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu53"><link rel="stylesheet" href="tema.css?v=20261219s"><script src="tema.js?v=20261219s"></script></head><body>
+?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Santunan Halal Bihalal Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu53"><link rel="stylesheet" href="tema.css?v=20261219z3"><script src="tema.js?v=20261219z3"></script></head><body>
 <main class="wrap"><section class="card"><h1>🤲 Santunan Sosial Halal Bihalal</h1><p>Santunan tahunan bulan Syawal untuk Lansia, Anak Yatim, Penyandang Disabilitas, dan Janda. Tampil otomatis di index.</p>
 <?php if(isset($_GET['ok']))echo '<p style="background:#14532d;padding:10px;border-radius:10px">✅ '.htmlspecialchars($_GET['ok']).'</p>';?>
 <h2><?= $edit?'✏️ Edit Penerima':'➕ Tambah Penerima' ?></h2>
@@ -42,4 +42,4 @@ echo '<button class="btn">➕ Tambah ke Santunan</button></form>';}else echo '<p
 <label>🔎 Cari penerima<input type="search" placeholder="Ketik nama / kategori / RT…" oninput="document.querySelectorAll('.santunan-row').forEach(function(el){el.style.display=el.textContent.toLowerCase().indexOf(this.value.toLowerCase())>-1?'':'none';}.bind(this))" style="width:100%"></label>
 <?php if($rows)foreach($rows as $r){echo '<div class="santunan-row" style="border:1px solid #1e4d7a;border-radius:10px;padding:10px;margin:8px 0"><b>'.htmlspecialchars($r['nama']).'</b> · '.htmlspecialchars($r['kategori']).' · RT '.htmlspecialchars(str_pad((string)$r['rt'],3,'0',STR_PAD_LEFT)).' · Syawal '.htmlspecialchars($r['tahun_hijriah']).' H · Rp'.number_format((float)$r['nominal'],0,',','.').' · '.htmlspecialchars($r['status']);
 echo ' <a class="btn" href="santunan.php?edit='.(int)$r['id'].'">✏️ Edit</a> <form method="post" style="display:inline" onsubmit="return confirm(\'Hapus penerima ini?\')"><input type="hidden" name="aksi" value="hapus"><input type="hidden" name="id" value="'.(int)$r['id'].'"><button class="btn" style="background:#b91c1c">🗑️ Hapus</button></form></div>';}else echo '<p>Belum ada penerima.</p>';?>
-</section></main><script src="shell.js?v=20261219l"></script><script src="drawer.js?v=20261216menu53"></script></body></html>
+</section></main><script src="shell.js?v=20261219n"></script><script src="drawer.js?v=20261216menu53"></script></body></html>
