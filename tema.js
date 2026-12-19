@@ -65,3 +65,7 @@ st.textContent='.mq-tema-picker{position:fixed!important;top:10px!important;righ
 document.head.appendChild(st);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ubah);else ubah();
 setTimeout(ubah,800);})();
+;/* Ikon tema tegas, ruang navbar kanan */
+(function(){var st=document.createElement('style');
+st.textContent='.mq-tema-picker>.mq-tema-ikon{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;background:#082f29!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:999px!important;font-size:20px!important;line-height:40px!important;text-align:center!important;padding:0!important;cursor:pointer!important;box-shadow:0 4px 14px rgba(0,0,0,.3)!important}'+'.mq-tema-picker>.mq-tema-menu{display:none!important;flex-direction:column!important;gap:4px!important;background:#082f29!important;border-radius:14px!important;padding:6px!important}'+'.mq-tema-picker.buka>.mq-tema-menu{display:flex!important}'+'.mq-tema-menu>button{padding:9px 14px!important;color:#fff!important;background:transparent!important;border:0!important;text-align:left!important;white-space:nowrap!important}'+'.mq-tema-menu>button[aria-pressed="true"]{background:#c4901a!important}'+'.navbar,header,nav,.shell-top{padding-right:64px!important;box-sizing:border-box!important}';
+(document.head||document.documentElement).appendChild(st);})();
