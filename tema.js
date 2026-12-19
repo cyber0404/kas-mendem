@@ -90,3 +90,7 @@ st.textContent='html[data-tema] .mq-tema-picker{height:48px!important;max-height
 (function(){var st=document.createElement('style');
 st.textContent='html[data-tema] .mq-tema-picker>.mq-tema-menu{height:auto!important;max-height:160px!important}'+'html[data-tema] .mq-tema-picker .mq-tema-menu button{height:44px!important;max-height:44px!important;min-height:44px!important;flex:0 0 44px!important;padding:0 14px!important}';
 (document.head||document.documentElement).appendChild(st);})();
+;/* Dropdown tema HP ringkas, desktop tidak diubah */
+(function(){var st=document.createElement('style');
+st.textContent='@media(max-width:768px){html[data-tema] .mq-tema-picker>.mq-tema-menu{width:160px!important;min-width:160px!important;max-width:160px!important;height:auto!important;max-height:152px!important;padding:6px!important;gap:4px!important;box-sizing:border-box!important}html[data-tema] .mq-tema-picker .mq-tema-menu button{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important;padding:0 12px!important;font-size:15px!important;line-height:44px!important;box-sizing:border-box!important}}'+'@media(min-width:769px){html[data-tema] .mq-tema-picker>.mq-tema-menu{height:auto!important;max-height:none!important}html[data-tema] .mq-tema-picker .mq-tema-menu button{height:auto!important;min-height:0!important;max-height:none!important;flex:initial!important}}';
+(document.head||document.documentElement).appendChild(st);})();
