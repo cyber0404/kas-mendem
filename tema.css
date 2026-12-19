@@ -325,3 +325,8 @@ html[data-tema] body header h1,html[data-tema] body header h2,html[data-tema] bo
 @media(max-width:768px){footer{padding-bottom:96px!important;box-sizing:border-box}footer img{max-width:64px;height:auto}}
 
 
+/* Dropdown tema HP ringkas, desktop tidak diubah */
+@media(max-width:768px){
+html[data-tema] body .mq-tema-picker>.mq-tema-menu{width:160px!important;min-width:160px!important;max-width:160px!important;height:auto!important;min-height:0!important;max-height:152px!important;padding:6px!important;gap:4px!important;box-sizing:border-box!important}
+html[data-tema] body .mq-tema-picker .mq-tema-menu>button{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important;padding:0 12px!important;font-size:15px!important;line-height:44px!important;box-sizing:border-box!important}
+}
