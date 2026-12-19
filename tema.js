@@ -94,3 +94,13 @@ st.textContent='html[data-tema] .mq-tema-picker>.mq-tema-menu{height:auto!import
 (function(){var st=document.createElement('style');
 st.textContent='@media(max-width:768px){html[data-tema] .mq-tema-picker>.mq-tema-menu{width:160px!important;min-width:160px!important;max-width:160px!important;height:auto!important;max-height:152px!important;padding:6px!important;gap:4px!important;box-sizing:border-box!important}html[data-tema] .mq-tema-picker .mq-tema-menu button{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important;padding:0 12px!important;font-size:15px!important;line-height:44px!important;box-sizing:border-box!important}}'+'@media(min-width:769px){html[data-tema] .mq-tema-picker>.mq-tema-menu{height:auto!important;max-height:none!important}html[data-tema] .mq-tema-picker .mq-tema-menu button{height:auto!important;min-height:0!important;max-height:none!important;flex:initial!important}}';
 (document.head||document.documentElement).appendChild(st);})();
+;/* Dropdown HP ringkas inline, desktop tidak diubah */
+(function(){function ringkas(){
+if(window.innerWidth>768)return;
+var m=document.querySelector('.mq-tema-menu');if(!m)return;
+[['width','160px'],['min-width','160px'],['max-width','160px'],['height','auto'],['max-height','152px'],['padding','6px'],['gap','4px'],['box-sizing','border-box']].forEach(function(p){m.style.setProperty(p[0],p[1],'important');});
+[].forEach.call(m.querySelectorAll('button'),function(b){
+[['display','flex'],['align-items','center'],['gap','8px'],['width','100%'],['height','44px'],['min-height','44px'],['max-height','44px'],['flex','0 0 44px'],['padding','0 12px'],['font-size','15px'],['line-height','44px'],['box-sizing','border-box']].forEach(function(p){b.style.setProperty(p[0],p[1],'important');});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ringkas);else ringkas();
+setTimeout(ringkas,900);setTimeout(ringkas,2200);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mq-tema-ikon'))setTimeout(ringkas,0);});})();
