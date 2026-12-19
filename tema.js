@@ -69,3 +69,12 @@ setTimeout(ubah,800);})();
 (function(){var st=document.createElement('style');
 st.textContent='.mq-tema-picker>.mq-tema-ikon{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;background:#082f29!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:999px!important;font-size:20px!important;line-height:40px!important;text-align:center!important;padding:0!important;cursor:pointer!important;box-shadow:0 4px 14px rgba(0,0,0,.3)!important}'+'.mq-tema-picker>.mq-tema-menu{display:none!important;flex-direction:column!important;gap:4px!important;background:#082f29!important;border-radius:14px!important;padding:6px!important}'+'.mq-tema-picker.buka>.mq-tema-menu{display:flex!important}'+'.mq-tema-menu>button{padding:9px 14px!important;color:#fff!important;background:transparent!important;border:0!important;text-align:left!important;white-space:nowrap!important}'+'.mq-tema-menu>button[aria-pressed="true"]{background:#c4901a!important}'+'.navbar,header,nav,.shell-top{padding-right:64px!important;box-sizing:border-box!important}';
 (document.head||document.documentElement).appendChild(st);})();
+;/* Delegasi ikon tema: tahan body.innerHTML shell */
+document.addEventListener('click',function(e){
+var ikon=e.target.closest?e.target.closest('.mq-tema-ikon'):null;
+var p=document.querySelector('.mq-tema-picker');if(!p)return;
+if(ikon){var buka=p.classList.toggle('buka');
+ikon.setAttribute('aria-expanded',buka?'true':'false');return;}
+if(!p.contains(e.target)){p.classList.remove('buka');
+var i=p.querySelector('.mq-tema-ikon');
+if(i)i.setAttribute('aria-expanded','false');}});
