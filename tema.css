@@ -320,3 +320,8 @@ html[data-tema] body header h1,html[data-tema] body header h2,html[data-tema] bo
 @media(max-width:1150px){html[data-tema] body .navbar-nav{flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:.15rem!important;padding-bottom:.25rem}html[data-tema] body .navbar-nav .nav-link{white-space:nowrap!important;font-size:.88rem!important;padding:.35rem .45rem!important}html[data-tema] body .navbar-collapse{display:block!important}}
 @media(max-width:1150px){html[data-tema] body .site-nav,html[data-tema] body .menu-nav,html[data-tema] body .cyber-nav{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important}html[data-tema] body .site-nav a,html[data-tema] body .menu-nav a,html[data-tema] body .cyber-nav a{white-space:nowrap!important;font-size:.88rem!important;padding:.35rem .45rem!important}}
 @media(max-width:1150px){html[data-tema] body nav{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;scrollbar-width:thin}html[data-tema] body nav a{white-space:nowrap!important;flex:0 0 auto!important}}
+
+/* Footer HP tidak tertutup tombol melayang 20261219 */
+@media(max-width:768px){footer{padding-bottom:96px!important;box-sizing:border-box}footer img{max-width:64px;height:auto}}
+
+
