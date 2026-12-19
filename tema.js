@@ -38,3 +38,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button[data-tema]'):null;if(b){terapkan(b.getAttribute('data-tema'),true);}});
 window.addEventListener('storage',function(e){if(e.key===K)terapkan(baca(),false);});
 })();
+;/* Pemilih tema ikon kecil di atas 20261219 */
+(function(){function ubah(){
+var p=document.querySelector('.mq-tema-picker');
+if(!p||p.dataset.atas)return;p.dataset.atas='1';
+var btns=[].slice.call(p.querySelectorAll('button[data-tema]'));
+var menu=document.createElement('div');menu.className='mq-tema-menu';
+menu.setAttribute('role','menu');
+['terang','redup','gelap'].forEach(function(n){
+var b=btns.filter(function(x){return x.dataset.tema===n;})[0];
+if(b){b.textContent=(n==='terang'?'\u2600 Terang':n==='redup'?'\u25d0 Redup':'\u263e Gelap');menu.appendChild(b);}});
+var ikon=document.createElement('button');ikon.type='button';
+ikon.className='mq-tema-ikon';ikon.textContent='\u25d0';
+ikon.setAttribute('aria-label','Pilih tema warna');
+ikon.setAttribute('aria-haspopup','true');
+ikon.setAttribute('aria-expanded','false');
+p.innerHTML='';p.appendChild(ikon);p.appendChild(menu);
+function tutup(){p.classList.remove('buka');ikon.setAttribute('aria-expanded','false');}
+ikon.addEventListener('click',function(e){e.stopPropagation();
+ikon.setAttribute('aria-expanded',p.classList.toggle('buka')?'true':'false');});
+menu.addEventListener('click',tutup);
+document.addEventListener('click',function(e){if(!p.contains(e.target))tutup();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tutup();});
+var st=document.createElement('style');st.id='mq-tema-atas-style';
+st.textContent='.mq-tema-picker{position:fixed!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;z-index:9999!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:6px!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}'+'.mq-tema-ikon{width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(8,47,41,.92);color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:grid;place-items:center;padding:0}'+'.mq-tema-menu{display:none;flex-direction:column;gap:4px;background:rgba(8,47,41,.96);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.32)}'+'.mq-tema-picker.buka .mq-tema-menu{display:flex}'+'.mq-tema-menu button{border:0;border-radius:10px;padding:9px 14px;background:transparent;color:#fff;font-weight:800;cursor:pointer;text-align:left;white-space:nowrap}'+'.mq-tema-menu button[aria-pressed="true"]{background:#c4901a;color:#fff}'+'.mq-tema-menu button:focus-visible,.mq-tema-ikon:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}'+'nav.navbar,body>header,.shell-top{padding-right:60px!important;box-sizing:border-box}'+'@media(max-width:768px){.mq-tema-picker{top:8px!important;right:8px!important}.mq-tema-ikon{width:38px;height:38px}}';
+document.head.appendChild(st);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ubah);else ubah();
+setTimeout(ubah,800);})();
