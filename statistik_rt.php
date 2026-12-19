@@ -1,5 +1,5 @@
 <?php
-$standalone=empty($GLOBALS['pdo']);if($standalone){require_once __DIR__.'/admin_layout.php';echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Statistik RT</title><link rel="stylesheet" href="app.css?v=20261216menu53"><link rel="stylesheet" href="tema.css?v=20261219z3"><script src="tema.js?v=20261219z3"></script></head><body><main><h1>Statistik RT</h1>';}
+$standalone=empty($GLOBALS['pdo']);if($standalone){require_once __DIR__.'/admin_layout.php';echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Statistik RT</title><link rel="stylesheet" href="app.css?v=20261216menu53"><link rel="stylesheet" href="tema.css?v=20261219temaatas10"><script src="tema.js?v=20261219temaatas10"></script></head><body><main><h1>Statistik RT</h1>';}
 
 try{$pdo=$GLOBALS['pdo']??$pdo;
 $base=['015','016','017'];$data=[];foreach($base as $r)$data[$r]=['rt'=>$r,'kk'=>0,'jiwa'=>0,'masuk'=>0,'sudah'=>0];

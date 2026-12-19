@@ -13,7 +13,7 @@ $rows=$pdo->query('SELECT * FROM santunan ORDER BY tahun_hijriah DESC,rt,nama')-
 $kandidat=santunan_kandidat($pdo);
 $edit=null;if(isset($_GET['edit']))foreach($rows as $r)if((int)$r['id']===(int)$_GET['edit'])$edit=$r;
 function sel($name,$val,$opts){echo '<select name="'.$name.'">';foreach($opts as $o)echo '<option'.($o===$val?' selected':'').'>'.htmlspecialchars($o).'</option>';echo '</select>';}
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Santunan Halal Bihalal Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu53"><link rel="stylesheet" href="tema.css?v=20261219z3"><script src="tema.js?v=20261219z3"></script></head><body>
+?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Santunan Halal Bihalal Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu53"><link rel="stylesheet" href="tema.css?v=20261219temaatas10"><script src="tema.js?v=20261219temaatas10"></script></head><body>
 <main class="wrap"><section class="card"><h1>🤲 Santunan Sosial Halal Bihalal</h1><p>Santunan tahunan bulan Syawal untuk Lansia, Anak Yatim, Penyandang Disabilitas, dan Janda. Tampil otomatis di index.</p>
 <?php if(isset($_GET['ok']))echo '<p style="background:#14532d;padding:10px;border-radius:10px">✅ '.htmlspecialchars($_GET['ok']).'</p>';?>
 <h2><?= $edit?'✏️ Edit Penerima':'➕ Tambah Penerima' ?></h2>

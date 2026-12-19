@@ -280,7 +280,7 @@ function st_columns(array $rows, bool $rupiah = false): void {
 .stat-columns{display:flex;align-items:stretch;gap:6px;height:240px;margin:8px 0 14px}.stat-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.stat-col strong{font-size:.78rem;color:#ffd166;white-space:nowrap}.stat-col-track{flex:1;width:100%;max-width:44px;display:flex;align-items:flex-end;background:rgba(255,255,255,.08);border-radius:8px 8px 0 0;overflow:hidden}.stat-col-fill{display:block;width:100%;background:linear-gradient(180deg,#ffd166,#1db954);border-radius:8px 8px 0 0}.stat-col small{color:#b9c9dc;font-size:.72rem;text-align:center;line-height:1.25;min-height:2.2em}
 @media print{.stat-filter,.stat-print{display:none}body{background:#fff}.stat-card,.stat-panel,.stat-hero{break-inside:avoid}}
 </style>
-<link rel="stylesheet" href="tema.css?v=20261219z3"><script src="tema.js?v=20261219z3"></script></head>
+<link rel="stylesheet" href="tema.css?v=20261219temaatas10"><script src="tema.js?v=20261219temaatas10"></script></head>
 <body>
 <main class="stat-wrap">
   <section class="stat-hero">

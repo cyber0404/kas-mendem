@@ -33,7 +33,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 $stats=lw_balita_stats($pdo);
 $jadwal=lw_posyandu_upcoming($pdo,12);
 $semua=lw_can_manage()?lw_posyandu_all($pdo):[];
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posyandu Balita - Dusun Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu54"><?php lw_style(); ?><link rel="stylesheet" href="tema.css?v=20261219z3"><script src="tema.js?v=20261219z3"></script></head><body>
+?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posyandu Balita - Dusun Mendem</title><link rel="stylesheet" href="app.css?v=20261216menu54"><?php lw_style(); ?><link rel="stylesheet" href="tema.css?v=20261219temaatas10"><script src="tema.js?v=20261219temaatas10"></script></head><body>
 <main class="lw-wrap">
 <section class="lw-hero"><span class="lw-badge">KESEHATAN BALITA</span><h1>👶 Posyandu Balita Dusun Mendem</h1><p>Jadwal, data agregat balita per RT, dan panduan layanan posyandu. Nama anak tidak ditampilkan ke publik; halaman ini hanya menampilkan jumlah balita agar privasi keluarga tetap terjaga.</p></section>
 <?php if(isset($_GET['ok'])): ?><div class="lw-card"><p>✅ Jadwal posyandu berhasil diperbarui.</p></div><?php endif; ?>
