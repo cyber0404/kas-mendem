@@ -1,10 +1,10 @@
 
 (function(){const d=document;if(!d.body)return;const p=location.pathname;
 const t=d.createElement('div');t.className='cyber-toast';t.setAttribute('role','status');d.body.appendChild(t);window.cyberToast=m=>{t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)};
-document.body.classList.toggle('lansia',localStorage.cyberLansia==='1');if(localStorage.cyberTheme==='dark')d.body.classList.add('dark');document.getElementById('cyberBurger')?.addEventListener('click',()=>document.querySelector('.cyber-nav')?.classList.toggle('open'));document.querySelectorAll('.cyber-nav a').forEach(a=>{if(a.getAttribute('href')===p.split('/').pop())a.classList.add('active')});const th=d.getElementById('cyberTheme');if(th)th.onclick=()=>{d.body.classList.toggle('dark');document.body.classList.toggle('lansia',localStorage.cyberLansia==='1');localStorage.cyberTheme=d.body.classList.contains('dark')?'dark':'light'};
+document.body.classList.toggle('lansia',localStorage.cyberLansia==='1');if(document.documentElement.getAttribute('data-tema')!=='terang')d.body.classList.add('dark');document.getElementById('cyberBurger')?.addEventListener('click',()=>document.querySelector('.cyber-nav')?.classList.toggle('open'));document.querySelectorAll('.cyber-nav a').forEach(a=>{if(a.getAttribute('href')===p.split('/').pop())a.classList.add('active')});const th=d.getElementById('cyberTheme');if(th)th.onclick=()=>{if(window.KasTema)KasTema.berikut();document.body.classList.toggle('lansia',localStorage.cyberLansia==='1');};
 d.querySelectorAll('table').forEach(tb=>{if(tb.rows.length>6){const s=d.createElement('input');s.className='cyber-search';s.placeholder='🔎 Cari dalam tabel…';s.setAttribute('aria-label','Cari dalam tabel');tb.parentNode.insertBefore(s,tb);s.oninput=()=>{const q=s.value.toLowerCase();[...tb.rows].slice(1).forEach(r=>r.style.setProperty("display",r.textContent.toLowerCase().includes(q)?'':'none'),'important')}}});
 d.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{const b=f.querySelector('button,input[type=submit]');if(b&&/hapus|batal|putuskan|restore/i.test(b.textContent||b.value||'')){if(!confirm('Yakin melanjutkan tindakan ini?'))e.preventDefault()}}));
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=20261216menu53').then(r=>r.update()).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=20261219i').then(r=>r.update()).catch(()=>{});
 })();
 
 // chart3d elegant depth

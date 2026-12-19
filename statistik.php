@@ -134,7 +134,7 @@ try {
     error_log('statistik.php: ' . $ex->getMessage());
     http_response_code(500);
     echo '<!doctype html><html lang="id"><meta charset="utf-8"><title>Statistik Warga</title>'
-        . '<body style="font-family:system-ui;background:#07172e;color:#fff;padding:2rem">'
+        . '<body style="font-family:system-ui;background:var(--nav-bg);color:#fff;padding:2rem">'
         . '<h1>Statistik belum dapat dimuat</h1><p>Silakan coba lagi beberapa saat. '
         . 'Bila tetap gagal, hubungi petugas dusun.</p><p><a style="color:#ffd166" href="index.php">Kembali ke Beranda</a></p>';
     exit;
@@ -241,7 +241,7 @@ function st_columns(array $rows, bool $rupiah = false): void {
 ?>
 <!doctype html>
 <html lang="id">
-<head><link rel="stylesheet" href="tema.css?v=20261218tema32"><script src="tema.js?v=20261218tema32"></script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistik Warga - Dusun Mendem</title>
@@ -249,13 +249,13 @@ function st_columns(array $rows, bool $rupiah = false): void {
 <link rel="stylesheet" href="app.css?v=20261218statistik1">
 <style>
 .stat-wrap{max-width:1180px;margin:0 auto;padding:18px 14px 44px}
-.stat-hero{background:linear-gradient(135deg,#0b3b2e,#07172e 65%);border:1px solid #c9a227;border-radius:22px;padding:26px 22px;color:#fff}
+.stat-hero{background:linear-gradient(135deg,#0b3b2e,var(--nav-bg) 65%);border:1px solid #c9a227;border-radius:22px;padding:26px 22px;color:#fff}
 .stat-hero h1{margin:.1em 0;font-size:clamp(1.7rem,4vw,2.6rem)}
 .stat-hero p{margin:.35em 0;color:#dbe7f5;max-width:760px;line-height:1.55}
 .stat-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
 .stat-filter label{font-size:.85rem;color:#dbe7f5;display:grid;gap:4px}
 .stat-filter select,.stat-filter button{padding:10px 14px;border-radius:10px;border:1px solid #c9a227;font:inherit}
-.stat-filter button{background:#c9a227;color:#07172e;font-weight:700;cursor:pointer}
+.stat-filter button{background:#c9a227;color:var(--nav-bg);font-weight:700;cursor:pointer}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
 .stat-card,.stat-panel{background:#0d2138;border:1px solid rgba(201,162,39,.45);border-radius:18px;padding:18px;color:#eef4fb}
 .stat-card small{color:#b9c9dc;text-transform:uppercase;letter-spacing:.04em}
@@ -280,7 +280,7 @@ function st_columns(array $rows, bool $rupiah = false): void {
 .stat-columns{display:flex;align-items:stretch;gap:6px;height:240px;margin:8px 0 14px}.stat-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.stat-col strong{font-size:.78rem;color:#ffd166;white-space:nowrap}.stat-col-track{flex:1;width:100%;max-width:44px;display:flex;align-items:flex-end;background:rgba(255,255,255,.08);border-radius:8px 8px 0 0;overflow:hidden}.stat-col-fill{display:block;width:100%;background:linear-gradient(180deg,#ffd166,#1db954);border-radius:8px 8px 0 0}.stat-col small{color:#b9c9dc;font-size:.72rem;text-align:center;line-height:1.25;min-height:2.2em}
 @media print{.stat-filter,.stat-print{display:none}body{background:#fff}.stat-card,.stat-panel,.stat-hero{break-inside:avoid}}
 </style>
-</head>
+<link rel="stylesheet" href="tema.css?v=20261219s"><script src="tema.js?v=20261219s"></script></head>
 <body>
 <main class="stat-wrap">
   <section class="stat-hero">
@@ -429,6 +429,6 @@ function st_columns(array $rows, bool $rupiah = false): void {
     <p class="stat-note">Catatan: jiwa dihitung dari anggota KK berstatus aktif/hidup; KK dihitung dari KK berstatus aktif. Kategori “Belum terisi” ditampilkan apa adanya agar petugas tahu data yang perlu dilengkapi, bukan disembunyikan.</p>
   </section>
 </main>
-<script src="shell.js?v=20261218tema32"></script>
+<script src="shell.js?v=20261219l"></script>
 </body>
 </html>

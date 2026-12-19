@@ -89,17 +89,7 @@ $rekapRT = $pdo->prepare("
 $rekapRT->execute([$bulanPilih, $tahunPilih]);
 $listRekapRT = $rekapRT->fetchAll();
 
-$cariKK = trim($_GET['cari_kk'] ?? '');
-$stmtWargaIuran = $pdo->prepare("
-    SELECT k.no_kk, k.nama_kepala, k.rt, k.kategori_ekonomi, k.status_warga, k.keterangan_status,
-           i.nominal, i.tanggal_bayar, i.status_setor
-    FROM kk k
-    LEFT JOIN iuran_kas i ON k.no_kk = i.no_kk AND i.bulan = ? AND i.tahun = ?
-    WHERE (? = '' OR k.nama_kepala LIKE ? OR k.no_kk LIKE ? OR k.rt LIKE ?)
-    ORDER BY k.rt ASC, k.nama_kepala ASC
-");
-$stmtWargaIuran->execute([$bulanPilih, $tahunPilih, $cariKK, "%$cariKK%", "%$cariKK%", "%$cariKK%"]);
-$listWargaIuran = $stmtWargaIuran->fetchAll();
+// Cek Status: nama KK tidak dimuat di render awal; pencarian lewat cek_status_api.php per RT.
 
 $stmtKeluarList = $pdo->prepare("SELECT * FROM pengeluaran WHERE YEAR(tanggal) = ? ORDER BY tanggal DESC, id DESC");
 $stmtKeluarList->execute([$tahunPilih]);
@@ -126,7 +116,7 @@ $listBansos = $stmtBansos->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="id">
-<head><link rel="stylesheet" href="tema.css?v=20261218tema32"><script src="tema.js?v=20261218tema32"></script>
+<head>
     <meta charset="UTF-8">
     <meta name="description" content="Transparansi kas dan bantuan sosial warga Dusun Mendem."><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Transparansi Kas & Bansos - <?= htmlspecialchars((string)($cfg['nama_dusun'] ?? '')) ?></title>
@@ -165,7 +155,7 @@ $listBansos = $stmtBansos->fetchAll();
             100% { transform: translate3d(-100%, 0, 0); }
         }
     </style>
-<style>html{scroll-padding-top:90px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}@media(max-width:640px){body{font-size:15px}.btn,button{min-height:40px}}</style><link rel=icon href=logo-final.png?v=mendem10 type=image/svg+xml><link rel=stylesheet href=assets/polish.css?v=20261214alert><link rel="stylesheet" href="app.css?v=20261216menu53"><meta name="theme-color" content="#12263f"><link rel="icon" type="image/png" href="logo-final.png?v=mendem10"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=mendem10"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=mendem10"><link rel="manifest" href="manifest.webmanifest?v=mendem10"></head><body class="bg-light">
+<style>html{scroll-padding-top:90px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}@media(max-width:640px){body{font-size:15px}.btn,button{min-height:40px}}</style><link rel=icon href=logo-final.png?v=mendem10 type=image/svg+xml><link rel=stylesheet href=assets/polish.css?v=20261214alert><link rel="stylesheet" href="app.css?v=20261216menu53"><meta name="theme-color" content="#12263f"><link rel="icon" type="image/png" href="logo-final.png?v=mendem10"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=mendem10"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=mendem10"><link rel="manifest" href="manifest.webmanifest?v=mendem10"><link rel="stylesheet" href="tema.css?v=20261219s"><script src="tema.js?v=20261219s"></script></head><body class="bg-light">
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
     <div class="container">
@@ -250,55 +240,27 @@ $listBansos = $stmtBansos->fetchAll();
     <div class="card mb-4" id="cek-kk">
         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span><i class="bi bi-search"></i> Cek Status Pembayaran Kas Warga</span>
-            <span class="badge badge-periode"><?= htmlspecialchars($namaBulan[$bulanPilih] ?? '') ?> <?= (int)$tahunPilih ?></span>
+            <span class="badge badge-periode"><?= htmlspecialchars(namaBulan($bulanPilih) ?? '') ?> <?= (int)$tahunPilih ?></span>
         </div>
         <div class="card-body">
-            <p class="text-muted small mb-3">Status pembayaran kas warga per RT pada periode terpilih. Gunakan kotak cari di masing-masing RT untuk menyaring nama kepala KK atau No KK termasking di RT itu saja.</p>
-            <?php foreach (['015','016','017'] as $rtCek):
-                $rowsRT = array_values(array_filter($listWargaIuran, function($r) use ($rtCek){ return str_pad(trim((string)($r['rt'] ?? '')),3,'0',STR_PAD_LEFT) === $rtCek; }));
-                usort($rowsRT, function($a,$b){ return strcasecmp((string)$a['nama_kepala'],(string)$b['nama_kepala']); });
-                $cariRT = trim((string)($_GET['cari_rt'.$rtCek] ?? ''));
-                $rowsTampil = $cariRT === '' ? $rowsRT : array_values(array_filter($rowsRT, function($r) use ($cariRT){ return stripos((string)$r['nama_kepala'],$cariRT)!==false || stripos(maskNomor($r['no_kk']),$cariRT)!==false; }));
-                $sudahRT = count(array_filter($rowsRT, function($r){ return $r['nominal'] !== null; }));
-                $belumRT = count($rowsRT) - $sudahRT;
-                $paramLain = [];
-                foreach (['015','016','017'] as $rtLain) { if ($rtLain !== $rtCek && trim((string)($_GET['cari_rt'.$rtLain] ?? '')) !== '') $paramLain['cari_rt'.$rtLain] = trim((string)$_GET['cari_rt'.$rtLain]); }
-                if (isset($_GET['bulan'])) $paramLain['bulan'] = (int)$_GET['bulan'];
-                if (isset($_GET['tahun'])) $paramLain['tahun'] = (int)$_GET['tahun'];
-            ?>
-            <section class="border rounded-3 p-3 mb-3" id="cek-rt-<?= $rtCek ?>" style="background:rgba(255,255,255,.35)">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                    <h3 class="h6 mb-0 fw-bold">RT <?= $rtCek ?> <span class="text-muted fw-normal">&middot; <?= count($rowsRT) ?> KK</span></h3>
-                    <span class="small"><span class="badge text-bg-success">Sudah Bayar <?= $sudahRT ?></span> <span class="badge text-bg-danger">Belum Bayar <?= $belumRT ?></span></span>
-                </div>
-                <form method="get" action="index.php#cek-rt-<?= $rtCek ?>" class="d-flex gap-2 mb-2" role="search">
-                    <?php foreach ($paramLain as $kParam => $vParam): ?><input type="hidden" name="<?= htmlspecialchars($kParam) ?>" value="<?= htmlspecialchars((string)$vParam) ?>"><?php endforeach; ?>
-                    <input type="text" name="cari_rt<?= $rtCek ?>" class="form-control form-control-sm" placeholder="Cari nama kepala KK / No KK di RT <?= $rtCek ?>..." value="<?= htmlspecialchars($cariRT) ?>" aria-label="Cari di RT <?= $rtCek ?>">
-                    <button class="btn btn-primary btn-sm flex-shrink-0" type="submit">Cari</button>
-                    <?php if ($cariRT !== ''): ?><a class="btn btn-outline-secondary btn-sm flex-shrink-0" href="index.php<?= $paramLain ? '?'.htmlspecialchars(http_build_query($paramLain)) : '' ?>#cek-rt-<?= $rtCek ?>">Reset</a><?php endif; ?>
-                </form>
-                <div class="table-responsive" style="max-height:420px;overflow:auto">
-                <table class="table table-sm table-striped align-middle mb-0">
-                    <thead><tr><th>No KK</th><th>Kepala Keluarga</th><th>Kategori</th><th class="text-end">Nominal</th><th>Status</th></tr></thead>
-                    <tbody>
-                    <?php foreach ($rowsTampil as $w): ?>
-                        <tr>
-                            <td class="font-monospace"><?= htmlspecialchars(maskNomor($w['no_kk'])) ?></td>
-                            <td><?= htmlspecialchars($w['nama_kepala']) ?></td>
-                            <td><?= htmlspecialchars($w['kategori'] ?? '-') ?></td>
-                            <td class="text-end"><?= $w['nominal'] !== null ? rupiah($w['nominal']) : '-' ?></td>
-                            <td><?php if ($w['nominal'] !== null): ?><span class="badge text-bg-success">Sudah Bayar ke RT</span><?php if (!empty($w['status_setor']) && $w['status_setor'] !== 'Di RT'): ?> <span class="badge text-bg-info"><?= htmlspecialchars($w['status_setor']) ?></span><?php endif; ?><?php else: ?><span class="badge text-bg-danger">Belum Bayar</span><?php endif; ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                    <?php if (!$rowsTampil): ?>
-                        <tr><td colspan="5" class="text-center text-muted py-3">Tidak ada KK di RT <?= $rtCek ?> yang cocok dengan pencarian &quot;<?= htmlspecialchars($cariRT) ?>&quot;. <a href="index.php<?= $paramLain ? '?'.htmlspecialchars(http_build_query($paramLain)) : '' ?>#cek-rt-<?= $rtCek ?>">Tampilkan semua RT <?= $rtCek ?></a></td></tr>
-                    <?php endif; ?>
-                    </tbody>
-                </table>
-                </div>
-            </section>
-            <?php endforeach; ?>
-            <div class="text-muted small">Iuran kas warga: <?= rupiah((int)($cfg['nominal_iuran_default'] ?? 10000)) ?> per KK per bulan.</div>
+            <p class="text-muted small mb-3">Cari nama per RT untuk melihat status bayar.</p>
+<div class="cek-grid">
+<?php foreach (['015','016','017'] as $rtCek): ?>
+<?php $ringkas = ['jml_kk'=>0,'kk_bayar'=>0]; foreach ($listRekapRT as $rRT) { if (str_pad(trim((string)$rRT['rt']),3,'0',STR_PAD_LEFT) === $rtCek) { $ringkas = $rRT; break; } } $jmlKK=(int)$ringkas['jml_kk']; $sudah=(int)$ringkas['kk_bayar']; $belum=max(0,$jmlKK-$sudah); ?>
+<article class="cek-rt" data-cek-rt="<?= $rtCek ?>" data-cek-bulan="<?= (int)$bulanPilih ?>" data-cek-tahun="<?= (int)$tahunPilih ?>">
+<h3>RT <?= $rtCek ?></h3>
+<div class="cek-ringkasan"><span><?= $jmlKK ?> KK</span><span class="cek-sudah">Sudah Bayar: <?= $sudah ?></span><span class="cek-belum">Belum Bayar: <?= $belum ?></span></div>
+<div class="cek-form">
+<label for="cek-input-<?= $rtCek ?>">Cari di RT <?= $rtCek ?></label>
+<input class="cek-input" id="cek-input-<?= $rtCek ?>" data-cek-input type="search" inputmode="search" autocomplete="off" placeholder="Ketik nama kepala KK atau No KK">
+<div class="cek-aksi"><button type="button" class="cek-cari" data-cek-cari>Cari</button><button type="button" class="cek-reset" data-cek-reset hidden>Reset</button></div>
+</div>
+<div class="cek-hasil-wrap" data-cek-hasil aria-live="polite"></div>
+</article>
+<?php endforeach; ?>
+</div>
+<script src="cek-status.js?v=20261219b" defer></script>
+<div class="text-muted small">Iuran kas warga: <?= rupiah((int)($cfg['nominal_iuran_default'] ?? 10000)) ?> per KK per bulan.</div>
         </div>
     </div>
 
@@ -368,7 +330,7 @@ $listBansos = $stmtBansos->fetchAll();
 </footer>
 
 <script src="assets/bootstrap.bundle.min.js?v=8"></script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261218tema32" defer></script><script src="shell.js?v=20261218tema32"></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261219l" defer></script><script src="shell.js?v=20261219l"></script><script>/* Slideshow index autoplay tap next */
 (function(){function init(){var el=document.getElementById("carouselKegiatan");if(!el||el.dataset.slideOn)return;var items=Array.prototype.slice.call(el.querySelectorAll(".carousel-item"));if(items.length<2)return;el.dataset.slideOn="1";el.removeAttribute("data-bs-ride");var i=0;items.forEach(function(x,k){if(x.classList.contains("active"))i=k;});var inds=Array.prototype.slice.call(el.querySelectorAll(".carousel-indicators button"));var timer=null;
 function show(n){i=((n%items.length)+items.length)%items.length;items.forEach(function(x,k){x.classList.toggle("active",k===i);x.style.display=k===i?"block":"none";});inds.forEach(function(b,k){b.classList.toggle("active",k===i);});}
 function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){show(i+1);},3500);}

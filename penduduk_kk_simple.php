@@ -34,7 +34,7 @@ foreach($kkList as $k){
   $lahir=trim((string)$a['tempat_lahir']);$tgl=$tglId($a['tgl_lahir']);
   $lahirTxt=$lahir!==''&&$tgl!==''?$lahir.', '.$tgl:($lahir!==''?$lahir:$tgl);
   echo '<article class="anggota-card">';
-  echo '<header><link rel="stylesheet" href="tema.css?v=20261218tema32"><script src="tema.js?v=20261218tema32"></script><span class="anggota-ava">'.e($inisial($a['nama_lengkap'])).'</span><div class="anggota-nama"><strong>'.e($a['nama_lengkap']).'</strong><small>'.e(implode(' · ',$ringkas)).'</small></div></header>';
+  echo '<header><span class="anggota-ava">'.e($inisial($a['nama_lengkap'])).'</span><div class="anggota-nama"><strong>'.e($a['nama_lengkap']).'</strong><small>'.e(implode(' · ',$ringkas)).'</small></div></header>';
   echo '<dl class="anggota-grid">';
   echo '<div><dt>Pekerjaan</dt><dd>'.$tampil($a['pekerjaan']).'</dd></div>';
   echo '<div><dt>Lahir</dt><dd>'.$tampil($lahirTxt).'</dd></div>';
