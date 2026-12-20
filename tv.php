@@ -20,7 +20,7 @@ $pemasukan = (float)q1($pdo,"SELECT COALESCE(SUM(nominal),0) FROM iuran_kas");
 $pengeluaran = (float)q1($pdo,"SELECT COALESCE(SUM(nominal),0) FROM pengeluaran");
 $saldo = $pemasukan - $pengeluaran;
 $kkAktif = (int)q1($pdo,"SELECT COUNT(*) FROM kk WHERE status_warga='Aktif'");
-$posDana = qa($pdo,"SELECT p.nama AS nama_pos,(SELECT COALESCE(SUM(nominal),0) FROM iuran_kas WHERE pos_dana_id=p.id)-(SELECT COALESCE(SUM(nominal),0) FROM pengeluaran WHERE pos_dana_id=p.id) AS saldo FROM pos_dana p WHERE p.aktif=1 ORDER BY p.id");
+$posDana = qa($pdo,"SELECT p.nama AS nama_pos,(SELECT COALESCE(SUM(nominal),0) FROM iuran_kas WHERE (pos_dana_id=p.id OR (pos_dana_id IS NULL AND p.id=(SELECT MIN(id) FROM pos_dana))))-(SELECT COALESCE(SUM(nominal),0) FROM pengeluaran WHERE (pos_dana_id=p.id OR (pos_dana_id IS NULL AND p.id=(SELECT MIN(id) FROM pos_dana)))) AS saldo FROM pos_dana p WHERE p.aktif=1 ORDER BY p.id");
 $tren = array_fill(1,12,0);
 foreach(qa($pdo,"SELECT bulan,SUM(nominal) s FROM iuran_kas WHERE tahun=$tahun GROUP BY bulan") as $r) $tren[(int)$r['bulan']]=(float)$r['s'];
 $trenMax = max(1,max($tren));

@@ -330,3 +330,4 @@ html[data-tema] body header h1,html[data-tema] body header h2,html[data-tema] bo
 html[data-tema] body .mq-tema-picker>.mq-tema-menu{width:160px!important;min-width:160px!important;max-width:160px!important;height:auto!important;min-height:0!important;max-height:152px!important;padding:6px!important;gap:4px!important;box-sizing:border-box!important}
 html[data-tema] body .mq-tema-picker .mq-tema-menu>button{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important;padding:0 12px!important;font-size:15px!important;line-height:44px!important;box-sizing:border-box!important}
 }
+body.terang table,body.terang td,body.terang th{color:#14213d!important}body.terang .card,body.terang main .card{background:#fff!important;color:#14213d!important}
