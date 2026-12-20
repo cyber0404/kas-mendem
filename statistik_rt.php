@@ -14,4 +14,4 @@ foreach($data as $r){$belum=max(0,$r['kk']-$r['sudah']);echo '<div style="paddin
 echo '</div></section>';
 }catch(Throwable $e){}
 
-if(!empty($standalone))echo '</main><script src="shell.js?v=20261219n"></script><script src="app.js?v=20261219l"></script><script src="drawer.js?v=20261216menu53"></script></body></html>';
+if(!empty($standalone))echo '</main><script src="shell.js?v=audit20261220"></script><script src="app.js?v=20261219l"></script><script src="drawer.js?v=20261216menu53"></script></body></html>';

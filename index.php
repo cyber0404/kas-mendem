@@ -330,7 +330,7 @@ $listBansos = $stmtBansos->fetchAll();
 </footer>
 
 <script src="assets/bootstrap.bundle.min.js?v=8"></script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261219l" defer></script><script src="shell.js?v=20261219n"></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="app.js?v=20261219l" defer></script><script src="shell.js?v=audit20261220"></script><script>/* Slideshow index autoplay tap next */
 (function(){function init(){var el=document.getElementById("carouselKegiatan");if(!el||el.dataset.slideOn)return;var items=Array.prototype.slice.call(el.querySelectorAll(".carousel-item"));if(items.length<2)return;el.dataset.slideOn="1";el.removeAttribute("data-bs-ride");var i=0;items.forEach(function(x,k){if(x.classList.contains("active"))i=k;});var inds=Array.prototype.slice.call(el.querySelectorAll(".carousel-indicators button"));var timer=null;
 function show(n){i=((n%items.length)+items.length)%items.length;items.forEach(function(x,k){x.classList.toggle("active",k===i);x.style.display=k===i?"block":"none";});inds.forEach(function(b,k){b.classList.toggle("active",k===i);});}
 function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){show(i+1);},3500);}

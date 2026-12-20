@@ -75,5 +75,5 @@ $semua=lw_can_manage()?lw_posyandu_all($pdo):[];
 <p><a class="lw-btn alt" href="index.php">← Kembali ke Beranda</a> <a class="lw-btn" href="ronda.php">Jadwal Ronda per RT →</a></p>
 </main>
 <footer style="text-align:center;padding:24px;color:#cbd5e1"><strong>Kas Warga Dusun Mendem</strong><br><em>Created by Cyber 004</em></footer>
-<script src="shell.js?v=20261219n"></script><script src="app.js?v=20261219l"></script><script src="drawer.js?v=20261216menu53"></script>
+<script src="shell.js?v=audit20261220"></script><script src="app.js?v=20261219l"></script><script src="drawer.js?v=20261216menu53"></script>
 </body></html>

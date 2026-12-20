@@ -338,6 +338,6 @@ new Chart(document.getElementById('chartTrenSaldo'), {
 });
 });</script>
 <script>document.querySelectorAll('[data-bs-toggle="pill"]').forEach(function(b){b.addEventListener('shown.bs.tab',function(){setTimeout(function(){['chartBulanan','chartTriwulan','chartTahunan','chartDonatKategori','chartTrenSaldo'].forEach(function(id){var c=window.Chart&&Chart.getChart(id);if(c){c.resize();c.update();};});});});</script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=20261219n"></script><script src="app.js?v=20261219l" defer></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=audit20261220"></script><script src="app.js?v=20261219l" defer></script><script>/* Slideshow index autoplay tap next */
 <script><?php include 'admin_shell.php'; include 'wa_float.php'; ?></script><script src="drawer.js?v=20261218pindah5"></script></body>
 </html>

@@ -253,6 +253,6 @@ $listBansos = $stmtBansos->fetchAll();
 
 <script src="assets/bootstrap.bundle.min.js?v=8"></script>
 <script>(function(){var s=document.querySelector('select[name="jenis_bantuan"]'),q=document.querySelector('input[name="cari_bansos"]');if(!q)return;function f(){var j=(s?s.value:'').toLowerCase(),t=q.value.toLowerCase().trim();document.querySelectorAll('#bansos tbody tr').forEach(function(r){var x=r.textContent.toLowerCase();r.style.display=(!j||x.indexOf(j)>-1)&&(!t||x.indexOf(t)>-1)?'':'none';});}q.addEventListener('input',f);if(s)s.addEventListener('change',f);})();</script>
-<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=20261219n"></script><script src="app.js?v=20261219l" defer></script><script>/* Slideshow index autoplay tap next */
+<footer style="text-align:center;padding:24px 16px;color:#456"><div><small><em>Created by Cyber 004</em></small></div></footer><script src="shell.js?v=audit20261220"></script><script src="app.js?v=20261219l" defer></script><script>/* Slideshow index autoplay tap next */
 <script><?php include 'admin_shell.php'; include 'wa_float.php'; ?></script><script src="drawer.js?v=20261218pindah5"></script></body>
 </html>
