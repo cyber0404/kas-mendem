@@ -36,8 +36,8 @@ $dirs=glob($tmp.'/*',GLOB_ONLYDIR); $src=$dirs[0]??'';
 if($rc!==0||!$src||!is_file($src.'/index.php')){$hasil='Paket update tidak valid. Tidak ada perubahan.';}
 else{
 $files=listFiles($src); $skema=false;
-foreach($files as $rel){if(preg_match('/\.sql$/i',$rel))$skema=true;}
-foreach($files as $rel){if(substr($rel,-4)==='.php'){ $isi=@file_get_contents($src.'/'.$rel); if(preg_match('/ALTER\s+TABLE|DROP\s+TABLE|CREATE\s+TABLE/i',$isi)){$lama=@file_get_contents(__DIR__.'/'.$rel); if($isi!==$lama)$skema=true;}}}
+foreach($files as $rel){if(preg_match('/\.sql$/i',$rel)&&@file_get_contents($src.'/'.$rel)!=@file_get_contents(__DIR__.'/'.$rel))$skema=true;}
+foreach($files as $rel){if(substr($rel,-4)==='.php'&&$rel!=='update.php'){ $isi=@file_get_contents($src.'/'.$rel); if(preg_match('/ALTER\s+TABLE|DROP\s+TABLE|CREATE\s+TABLE/i',$isi)){$lama=@file_get_contents(__DIR__.'/'.$rel); if($isi!==$lama)$skema=true;}}}
 if($skema){$hasil='Update mengandung perubahan skema database. Berhenti: minta persetujuan Imam dulu. Tidak ada perubahan.';}
 else{
 $lintOk=true;foreach($files as $rel){if(substr($rel,-4)==='.php'&&!skipFile($rel)){exec('php -l '.escapeshellarg($src.'/'.$rel).' 2>&1',$o,$rc2);if($rc2!==0)$lintOk=false;}}
@@ -62,7 +62,7 @@ $log=is_file(__DIR__.'/.update.log')?array_slice(file(__DIR__.'/.update.log'),-1
 <?php if($hasil): ?><p class="ok"><?=esc($hasil)?></p><?php endif; ?>
 <p>Versi terpasang: <code><?=esc($cur?substr($cur,0,7):'belum tercatat')?></code><br>Versi GitHub: <code><?=esc($remote?substr($remote,0,7):'tidak terhubung')?></code> <?=esc($remoteMsg)?></p>
 <?php if($ada): ?><p><b>Ada update baru.</b> Update hanya file kode; database, config.php, dan uploads tidak disentuh. Bila ada perubahan skema, update berhenti dan meminta persetujuan Imam.</p>
-<form method="post" onsubmit="return confirm('Update sekarang? Kode lama disimpan untuk rollback otomatis bila verifikasi gagal.')"><?=csrf_field()?>
+<form method="post"><?=csrf_field()?>
 <label><input type="checkbox" name="konfirmasi" value="1" required> Saya paham dan ingin update sekarang.</label><br><br><button type="submit">Update sekarang</button></form>
 <?php else: ?><p><b>Sudah versi terbaru.</b> Tidak ada update.</p><?php endif; ?>
 <h2>Log Update</h2><pre><?=esc(implode('',$log)?:'Belum ada log.')?></pre></div></body></html>
