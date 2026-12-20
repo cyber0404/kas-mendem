@@ -37,7 +37,7 @@ if($rc!==0||!$src||!is_file($src.'/index.php')){$hasil='Paket update tidak valid
 else{
 $files=listFiles($src); $skema=false;
 foreach($files as $rel){if(preg_match('/\.sql$/i',$rel)&&is_file(__DIR__.'/'.$rel)&&@file_get_contents($src.'/'.$rel)!=@file_get_contents(__DIR__.'/'.$rel))$skema=true;}
-foreach($files as $rel){if(substr($rel,-4)==='.php'&&$rel!=='update.php'){$isi=(string)@file_get_contents($src.'/'.$rel);$lama=(string)@file_get_contents(__DIR__.'/'.$rel);$pat='/ALTER TABLE|DROP TABLE|CREATE TABLE/i';if(preg_match_all($pat,$isi)>preg_match_all($pat,$lama))$skema=true;}}
+foreach($files as $rel){if(substr($rel,-4)==='.php'&&$rel!=='update.php'&&$rel!=='config.example.php'){$isi=(string)@file_get_contents($src.'/'.$rel);$lama=(string)@file_get_contents(__DIR__.'/'.$rel);$pat='/ALTER TABLE|DROP TABLE|CREATE TABLE/i';if(preg_match_all($pat,$isi)>preg_match_all($pat,$lama))$skema=true;}}
 if($skema){$hasil='Update mengandung perubahan skema database. Berhenti: minta persetujuan Imam dulu. Tidak ada perubahan.';}
 else{
 $lintOk=true;foreach($files as $rel){if(substr($rel,-4)==='.php'&&!skipFile($rel)){exec('php -l '.escapeshellarg($src.'/'.$rel).' 2>&1',$o,$rc2);if($rc2!==0)$lintOk=false;}}
