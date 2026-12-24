@@ -45,7 +45,7 @@ echo '<form method="post" class="form-grid">';
 echo '<input type="hidden" name="aksi" value="'.($kedit?'edit_kk':'tambah_kk').'">';
 if($kedit)echo '<input type="hidden" name="no_kk_lama" value="'.e($kedit['no_kk']).'">';
 $kf=function($n,$l)use($kedit){
-echo '<label>'.$l.' <input name="'.$n.'" value="'.e($kedit[$n]??'').'"></label>';};
+echo '<label>'.$l.' <input name="'.$n.'" value="'.e($_POST[$n]??($kedit[$n]??'')).'"></label>';};
 $kf('no_kk','No KK');$kf('nama_kepala','Nama Kepala Keluarga');
 echo '<label>RT <select name="rt" required>';foreach(['015','016','017'] as $o){$sel=(str_pad($kedit['rt']??'015',3,'0',STR_PAD_LEFT)===$o)?' selected':'';echo '<option'.$sel.'>'.$o.'</option>';}echo '</select></label><label>RW <input name="rw" value="005" readonly></label>';$kf('alamat','Alamat');
 echo '<label>Kelas Ekonomi <select name="kategori_ekonomi">';
