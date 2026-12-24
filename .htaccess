@@ -1,10 +1,6 @@
-
 <FilesMatch "^(\.update\.log|\.gitignore|\.dockerignore|config\.php|.*\.sql|.*\.sh|.*\.tgz|.*\.log)$">
 Require all denied
 </FilesMatch>
-
-
-
-
-
-
+<Files ".version">
+Require all denied
+</Files>
