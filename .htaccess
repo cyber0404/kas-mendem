@@ -1,5 +1,5 @@
-Options -Indexes
-<FilesMatch "^(\.version|\.update\.log|\.gitignore|\.dockerignore|config\.php|.*\.sql|.*\.sh|.*\.tgz|.*\.log)$">
+
+<FilesMatch "^(\.update\.log|\.gitignore|\.dockerignore|config\.php|.*\.sql|.*\.sh|.*\.tgz|.*\.log)$">
 Require all denied
 </FilesMatch>
 
