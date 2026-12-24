@@ -2,7 +2,7 @@
 date_default_timezone_set("Asia/Jakarta");
 function csrf_token(){ if(empty($_SESSION["csrf"])) $_SESSION["csrf"]=bin2hex(random_bytes(32)); return $_SESSION["csrf"]; }
 function csrf_field(){ return "<input type=\"hidden\" name=\"csrf\" value=\"".htmlspecialchars(csrf_token(),ENT_QUOTES)."\">"; }
-function csrf_check(){ if($_SERVER["REQUEST_METHOD"]!=="POST" || empty($_POST["csrf"]) || !hash_equals($_SESSION["csrf"]??"",$_POST["csrf"])){ http_response_code(403); exit("Token keamanan tidak valid. Muat ulang halaman."); } }
+function csrf_check(){ if($_SERVER["REQUEST_METHOD"]==="POST" && (empty($_POST["csrf"]) || !hash_equals($_SESSION["csrf"]??"",$_POST["csrf"]))) { http_response_code(403); exit("Token keamanan tidak valid. Muat ulang halaman."); } }
 function samarkan_nomor($s){ $s=preg_replace("/\D/","",(string)$s); if(strlen($s)<=6) return "***"; return substr($s,0,4).str_repeat("*",max(4,strlen($s)-6)).substr($s,-2); }
 function sesi_aman(){ if(session_status()===PHP_SESSION_ACTIVE){ if(($_SESSION["user"]["role"]??"")!=="kadus" && !empty($_SESSION["last_activity"]) && time()-$_SESSION["last_activity"]>300){ session_unset(); session_destroy(); } else { $_SESSION["last_activity"]=time(); } } }
 sesi_aman();
