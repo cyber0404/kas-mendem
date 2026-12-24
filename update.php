@@ -12,7 +12,7 @@ $cur=is_file(__DIR__.'/.version')?trim(file_get_contents(__DIR__.'/.version')):'
 function httpGet($url){$c=stream_context_create(['http'=>['timeout'=>20,'header'=>"User-Agent: Kas-Mendem-Update\r\nAccept: application/vnd.github+json\r\n"]]);return @file_get_contents($url,false,$c);}
 $api=json_decode(httpGet('https://api.github.com/repos/'.$repo.'/commits/main')?:'',true);
 $remote=$api['sha']??''; $remoteMsg=$api['commit']['message']??'';
-$ada=$remote && $cur && $remote!==$cur; $hasil='';
+$ada=$remote && $cur && $remote!==$cur; $hasil=''; $perluSkema=false;
 function listFiles($dir,$base=''){$out=[];foreach(scandir($dir)?:[] as $f){if($f==='.'||$f==='..')continue;$rel=$base?$base.'/'.$f:$f;$p=$dir.'/'.$f;if(is_dir($p))$out=array_merge($out,listFiles($p,$rel));else $out[]=$rel;}return $out;}
 function skipFile($rel){return $rel==='config.php'||$rel==='.version'||strpos($rel,'uploads/')===0||preg_match('/\.(sql|db|sqlite)$/i',$rel);}
 if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -39,7 +39,7 @@ else{
 $files=listFiles($src); $skema=false;
 foreach($files as $rel){if(preg_match('/\.sql$/i',$rel)&&is_file(__DIR__.'/'.$rel)&&@file_get_contents($src.'/'.$rel)!=@file_get_contents(__DIR__.'/'.$rel))$skema=true;}
 foreach($files as $rel){if(substr($rel,-4)==='.php'&&$rel!=='update.php'&&$rel!=='config.example.php'){$isi=(string)@file_get_contents($src.'/'.$rel);$lama=(string)@file_get_contents(__DIR__.'/'.$rel);$pat='/ALTER TABLE|DROP TABLE|CREATE TABLE/i';if(preg_match_all($pat,$isi)>preg_match_all($pat,$lama))$skema=true;}}
-if($skema){$hasil='Update mengandung perubahan skema database. Berhenti: minta persetujuan Imam dulu. Tidak ada perubahan.';}
+if($skema && empty($_POST['setuju_skema'])){$perluSkema=true;$hasil='Update mengandung perubahan skema database. Belum ada perubahan. Centang persetujuan khusus skema di bawah, lalu pencet Update lagi bila Imam menyetujui.';}
 else{
 $lintOk=true;foreach($files as $rel){if(substr($rel,-4)==='.php'&&!skipFile($rel)){exec('php -l '.escapeshellarg($src.'/'.$rel).' 2>&1',$o,$rc2);if($rc2!==0)$lintOk=false;}}
 if(!$lintOk){$hasil='Berkas PHP baru tidak lolos lint. Tidak ada perubahan.';}
@@ -62,9 +62,9 @@ file_put_contents(__DIR__.'/.update.log',date('Y-m-d H:i:s').' '.($user['usernam
 <h1>Update Aplikasi</h1><p><a href="admin.php">← Kembali ke Admin</a></p>
 <?php if($hasil): ?><p class="ok"><?=esc($hasil)?></p><?php endif; ?>
 <p>Versi terpasang: <code><?=esc($cur?substr($cur,0,7):'belum tercatat')?></code><br>Versi GitHub: <code><?=esc($remote?substr($remote,0,7):'tidak terhubung')?></code> <?=esc($remoteMsg)?></p>
-<?php if($ada): ?><p><b>Ada update baru.</b> Update hanya file kode; database, config.php, dan uploads tidak disentuh. Bila ada perubahan skema, update berhenti dan meminta persetujuan Imam.</p>
+<?php if($ada): ?><p><b>Ada update baru.</b> Update hanya file kode; config.php dan uploads tidak disentuh. Bila update membawa perubahan skema database, update berhenti dulu dan hanya jalan sesudah Kadus mencentang persetujuan khusus skema.</p><?php if($perluSkema): ?><p style="background:#fef3c7;border:1px solid #f59e0b;padding:12px;border-radius:10px"><b>Peringatan skema database:</b> update ini menambah/mengubah struktur database (misalnya tabel baru untuk audit). Data lama tidak dihapus oleh updater, tetapi migrasi dari kode baru akan berjalan saat fitur dipakai. Centang persetujuan khusus di bawah hanya bila Imam menyetujui.</p><?php endif; ?>
 <form method="post"><?=csrf_field()?>
-<label><input type="checkbox" name="konfirmasi" value="1" required> Saya paham dan ingin update sekarang.</label><br><br><button type="submit">Update sekarang</button></form>
+<label><input type="checkbox" name="konfirmasi" value="1" required> Saya paham dan ingin update sekarang.</label><br><br><label><input type="checkbox" name="setuju_skema" value="1"> Saya menyetujui perubahan skema database bila update ini membawanya.</label><br><br><button type="submit">Update sekarang</button></form>
 <?php else: ?><p><b>Sudah versi terbaru.</b> Tidak ada update.</p><?php endif; ?>
 <h2>Log Update</h2><pre><?=esc(implode('',$log)?:'Belum ada log.')?></pre></div></body></html>
 
