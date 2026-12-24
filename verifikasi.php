@@ -1,4 +1,4 @@
-<?php require 'admin_layout.php';if(!function_exists('csrf_token')){function csrf_token(){if(empty($_SESSION['csrf']))$_SESSION['csrf']=bin2hex(random_bytes(16));return $_SESSION['csrf'];}function csrf_field(){return '<input type="hidden" name="csrf" value="'.csrf_token().'">';}function csrf_check(){}}if(($_SERVER['REQUEST_METHOD']??'')==='POST')csrf_check();
+<?php require 'admin_layout.php';csrf_check();if(!function_exists('csrf_token')){function csrf_token(){if(empty($_SESSION['csrf']))$_SESSION['csrf']=bin2hex(random_bytes(16));return $_SESSION['csrf'];}function csrf_field(){return '<input type="hidden" name="csrf" value="'.csrf_token().'">';}function csrf_check(){}}if(($_SERVER['REQUEST_METHOD']??'')==='POST')csrf_check();
 if(($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_POST['aksi']??'')==='verif_semua_rt'){
  $rt=$_POST['rt']??'';$tahap=$_POST['tahap']??'';
  if($tahap==='rw')$st=$pdo->prepare("UPDATE iuran_kas SET status_setor='Disetor ke RW',tgl_verifikasi_rw=CURDATE() WHERE rt=? AND status_setor='Di RT'");
