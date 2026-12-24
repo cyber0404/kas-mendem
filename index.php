@@ -6,7 +6,7 @@ $cfg = $pdo->query("SELECT * FROM pengaturan WHERE id = 1")->fetch();
 $tahunPilih = isset($_GET['tahun']) ? (int)$_GET['tahun'] : (int)date('Y');
 $bulanPilih = isset($_GET['bulan']) ? (int)$_GET['bulan'] : (int)date('n');
 
-$listSlides = $pdo->query("SELECT * FROM slideshow_kegiatan WHERE COALESCE(tampil,1)=1 GROUP BY judul ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC")->fetchAll();
+$listSlides = $pdo->query("SELECT * FROM slideshow_kegiatan WHERE tampil=1 GROUP BY judul ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC")->fetchAll();
 
 // Ringkasan Kependudukan KK
 $jmlKKAktif     = (int)$pdo->query("SELECT COUNT(*) FROM kk WHERE status_warga='Aktif'")->fetchColumn();
