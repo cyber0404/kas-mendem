@@ -33,7 +33,7 @@ $c->execute([$no]);
 if($c->fetchColumn())throw new Exception('KK masih punya anggota. Hapus/pindah anggota dulu.');
 $q=$pdo->prepare('DELETE FROM kk WHERE no_kk=?');
 $q->execute([$no]);$kmsg='KK dihapus.';}
-}catch(Throwable $e){$kmsg=$e->getMessage();if($pdo->inTransaction())$pdo->rollBack();}}
+}catch(Throwable $e){$kmsg=($e instanceof PDOException)?'Data tidak bisa disimpan. Periksa isian lalu coba lagi.':$e->getMessage();error_log($e->getMessage());if($pdo->inTransaction())$pdo->rollBack();}}
 $kedit=null;
 if(!empty($_GET['edit_kk'])){
 $q=$pdo->prepare('SELECT * FROM kk WHERE no_kk=?');
