@@ -52,9 +52,9 @@ $ok=$cek1&&strpos($cek1,'MENDEM')!==false&&$cek2&&strpos($cek2,'Mode TV')!==fals
 if(!$ok){foreach($diganti as $rel)copy($backup.'/'.$rel,__DIR__.'/'.$rel);foreach($baru as $rel)@unlink(__DIR__.'/'.$rel);$hasil='Verifikasi gagal. Rollback otomatis selesai, kode lama dipulihkan.';}
 else{file_put_contents(__DIR__.'/.version',$remote."\n");$cur=$remote;$ada=false;$hasil='Update berhasil ke '.substr($remote,0,7).'. Halaman utama dan TV terverifikasi, config/uploads tidak berubah.';}
 }}}}}}
-file_put_contents(__DIR__.'/.update.log',date('Y-m-d H:i:s').' '.($user['username']??'kadus').' '.$hasil."\n",FILE_APPEND);
+file_put_contents(dirname(__DIR__).'/.update.log',date('Y-m-d H:i:s').' '.($user['username']??'kadus').' '.$hasil."\n",FILE_APPEND);
 }
-$log=is_file(__DIR__.'/.update.log')?array_slice(file(__DIR__.'/.update.log'),-10):[];
+$log=is_file(dirname(__DIR__).'/.update.log')?array_slice(file(dirname(__DIR__).'/.update.log'),-10):[];
 ?>
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Update Aplikasi - Kas Mendem</title>
 <style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:20px;line-height:1.6}.card{border:1px solid #ddd;border-radius:14px;padding:22px}button{background:#14532d;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-size:17px;cursor:pointer}code{background:#f1f5f9;padding:2px 6px;border-radius:6px}.ok{background:#dcfce7;padding:12px;border-radius:10px}pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto}</style></head><body><div class="card">
