@@ -35,3 +35,6 @@ Jangan commit config.php, data warga, foto pribadi, token, atau password. Repo i
 
 [Unduh Dusun Mendem v1.1.0 APK](https://github.com/cyber0404/kas-mendem/releases/download/v1.1.0/Dusun-Mendem-v1.1.0.apk) — Android 7+, WebView mendem.gobes.my.id.
 
+
+[Unduh Dusun Mendem v1.2.0 APK](https://github.com/cyber0404/kas-mendem/releases/download/v1.2.0/Dusun-Mendem-v1.2.0.apk) — Android 7+, notifikasi update otomatis.
+
