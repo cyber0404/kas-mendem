@@ -8,6 +8,7 @@ if(($user['role']??'')!=='kadus'){http_response_code(403);exit('Khusus admin kad
 function esc($s){return htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');}
 $repo='cyber0404/kas-mendem';
 $cur=is_file(__DIR__.'/.version')?trim(file_get_contents(__DIR__.'/.version')):'';
+
 function httpGet($url){$c=stream_context_create(['http'=>['timeout'=>20,'header'=>"User-Agent: Kas-Mendem-Update\r\nAccept: application/vnd.github+json\r\n"]]);return @file_get_contents($url,false,$c);}
 $api=json_decode(httpGet('https://api.github.com/repos/'.$repo.'/commits/main')?:'',true);
 $remote=$api['sha']??''; $remoteMsg=$api['commit']['message']??'';
@@ -54,7 +55,7 @@ else{file_put_contents(__DIR__.'/.version',$remote."\n");$cur=$remote;$ada=false
 }}}}}}
 file_put_contents(dirname(__DIR__).'/.update.log',date('Y-m-d H:i:s').' '.($user['username']??'kadus').' '.$hasil."\n",FILE_APPEND);
 }
-$log=is_file(dirname(__DIR__).'/.update.log')?array_slice(file(dirname(__DIR__).'/.update.log'),-10):[];
+@unlink(__DIR__.'/.update.log');$log=is_file(dirname(__DIR__).'/.update.log')?array_slice(file(dirname(__DIR__).'/.update.log'),-10):[];
 ?>
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Update Aplikasi - Kas Mendem</title>
 <style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:20px;line-height:1.6}.card{border:1px solid #ddd;border-radius:14px;padding:22px}button{background:#14532d;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-size:17px;cursor:pointer}code{background:#f1f5f9;padding:2px 6px;border-radius:6px}.ok{background:#dcfce7;padding:12px;border-radius:10px}pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto}</style></head><body><div class="card">
@@ -66,3 +67,4 @@ $log=is_file(dirname(__DIR__).'/.update.log')?array_slice(file(dirname(__DIR__).
 <label><input type="checkbox" name="konfirmasi" value="1" required> Saya paham dan ingin update sekarang.</label><br><br><button type="submit">Update sekarang</button></form>
 <?php else: ?><p><b>Sudah versi terbaru.</b> Tidak ada update.</p><?php endif; ?>
 <h2>Log Update</h2><pre><?=esc(implode('',$log)?:'Belum ada log.')?></pre></div></body></html>
+
