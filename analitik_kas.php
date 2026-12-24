@@ -232,7 +232,7 @@ $listBansos = $stmtBansos->fetchAll();
         </div>
     </div>
 
-    <?php $mp=$pdo->prepare("SELECT COALESCE(SUM(nominal),0) FROM iuran_kas WHERE bulan=? AND tahun=?"); $mp->execute([$bulanPilih,$tahunPilih]); $masukPeriode=$mp->fetchColumn(); $kp=$pdo->prepare("SELECT COALESCE(SUM(nominal),0) FROM pengeluaran WHERE MONTH(tanggal)=? AND YEAR(tanggal)=?"); $kp->execute([$bulanPilih,$tahunPilih]); $keluarPeriode=$kp->fetchColumn(); ?><div class="alert alert-info text-center">Periode terpilih: pemasukan <strong><?= rupiah($masukPeriode) ?></strong> &middot; pengeluaran <strong><?= rupiah($keluarPeriode) ?></strong> (kartu di atas adalah kumulatif)</div><div id="analitik" class="card shadow-sm border-0 mb-4">
+    <?php $mp=$pdo->prepare("SELECT COALESCE(SUM(nominal),0) FROM iuran_kas WHERE bulan=? AND tahun=?"); $mp->execute([$bulanPilih,$tahunPilih]); $masukPeriode=$mp->fetchColumn(); $kp=$pdo->prepare("SELECT COALESCE(SUM(nominal),0) FROM pengeluaran WHERE MONTH(tanggal)=? AND YEAR(tanggal)=?"); $kp->execute([$bulanPilih,$tahunPilih]); $keluarPeriode=$kp->fetchColumn(); ?><div class="alert alert-info text-center">Periode terpilih: pemasukan <strong><?= rupiah((float)$masukPeriode) ?></strong> &middot; pengeluaran <strong><?= rupiah((float)$keluarPeriode) ?></strong> (kartu di atas adalah kumulatif)</div><div id="analitik" class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span class="fw-bold">Analitik Pemasukan & Pengeluaran Kas Warga</span>
             <ul class="nav nav-pills nav-sm" role="tablist">
