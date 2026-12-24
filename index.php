@@ -6,7 +6,7 @@ $cfg = $pdo->query("SELECT * FROM pengaturan WHERE id = 1")->fetch();
 $tahunPilih = isset($_GET['tahun']) ? (int)$_GET['tahun'] : (int)date('Y');
 $bulanPilih = isset($_GET['bulan']) ? (int)$_GET['bulan'] : (int)date('n');
 
-$listSlides = $pdo->query("SELECT * FROM slideshow_kegiatan WHERE COALESCE(tampil,1)=1 GROUP BY foto_file ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC")->fetchAll();
+$listSlides = $pdo->query("SELECT * FROM slideshow_kegiatan WHERE COALESCE(tampil,1)=1 GROUP BY judul ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC")->fetchAll();
 
 // Ringkasan Kependudukan KK
 $jmlKKAktif     = (int)$pdo->query("SELECT COUNT(*) FROM kk WHERE status_warga='Aktif'")->fetchColumn();
@@ -235,7 +235,7 @@ $listBansos = $stmtBansos->fetchAll();
 
 <div class="container mb-5">
     <form method="GET" class="row g-2 align-items-center mb-4 bg-white p-3 rounded shadow-sm">
-        <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 GROUP BY foto_file ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><style>body .ms-wrap .ms-dots,body .ms-wrap .ms-thumbs{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}.badge-periode{background:#0b2a4a!important;color:#ffd97a!important;border:1px solid #c9a227!important;font-weight:700}</style><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?>
+        <?php /*MENDEM-HOME-SLIDE*/ try{$hs=$pdo->query("SELECT judul,keterangan,foto_file FROM slideshow_kegiatan WHERE tampil=1 GROUP BY judul ORDER BY urutan ASC,tanggal_kegiatan DESC,id DESC LIMIT 12")->fetchAll(PDO::FETCH_ASSOC);}catch(Throwable $e){$hs=[];} if($hs){echo '<section class="card mendem-home-slide"><h2>📸 Galeri Kegiatan Dusun</h2><style>body .ms-wrap .ms-dots,body .ms-wrap .ms-thumbs{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}.badge-periode{background:#0b2a4a!important;color:#ffd97a!important;border:1px solid #c9a227!important;font-weight:700}</style><div class="gal">';foreach($hs as $r){echo '<figure><img src="uploads/slideshow/'.htmlspecialchars($r['foto_file']).'" alt="'.htmlspecialchars($r['judul']).'"><figcaption><b>'.htmlspecialchars($r['judul']).'</b> '.htmlspecialchars($r['keterangan']??'').'</figcaption></figure>';}echo '</div></section>';} ?>
 </form>
     <div class="card mb-4" id="cek-kk">
         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
