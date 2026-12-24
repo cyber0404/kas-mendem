@@ -32,7 +32,7 @@ $qKeluar = $pdo->prepare("SELECT MONTH(tanggal) as bln, SUM(nominal) as total FR
 $qKeluar->execute([$tahunPilih]);
 foreach ($qKeluar as $r) $keluarBulanan[(int)$r['bln']] = (int)$r['total'];
 
-$saldoKumulatifBulanan = [];
+$masukPeriode=$masukBulanan[$bulanPilih]??0;$keluarPeriode=$keluarBulanan[$bulanPilih]??0;$saldoKumulatifBulanan=[];
 $runningSaldo = 0;
 for ($b = 1; $b <= 12; $b++) {
     $runningSaldo += ($masukBulanan[$b] - $keluarBulanan[$b]);
