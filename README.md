@@ -30,3 +30,8 @@ Jangan commit config.php, data warga, foto pribadi, token, atau password. Repo i
 ![Murotal HP 390x844](docs/screenshots/murotal-390x844.png)
 
 ![Beranda landscape 844x390](docs/screenshots/index-844x390.png)
+
+## Unduh APK Android
+
+[Unduh Dusun Mendem v1.1.0 APK](https://github.com/cyber0404/kas-mendem/releases/download/v1.1.0/Dusun-Mendem-v1.1.0.apk) — Android 7+, WebView mendem.gobes.my.id.
+
