@@ -5,3 +5,6 @@
 # bukan manual di dalam container berjalan, agar tidak hilang saat container dibuat ulang.
 FROM php:8.2-apache
 RUN docker-php-ext-install pdo_mysql mysqli
+
+RUN printf '<Directory /var/www/html>\n AllowOverride All\n Require all granted\n</Directory>\n' > /etc/apache2/conf-available/kas-htaccess.conf && a2enconf kas-htaccess
+
