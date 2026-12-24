@@ -18,3 +18,15 @@ Aplikasi Online Dusun Mendem untuk umum agar bermanfaat.
 
 ## Keamanan
 Jangan commit config.php, data warga, foto pribadi, token, atau password. Repo ini tanpa rahasia dan tanpa data warga.
+
+## Screenshot / Tampilan
+
+![Beranda HP 390x844](docs/screenshots/index-390x844.png)
+
+![Analitik HP 390x844](docs/screenshots/analitik-390x844.png)
+
+![Salat HP 390x844](docs/screenshots/salat-390x844.png)
+
+![Murotal HP 390x844](docs/screenshots/murotal-390x844.png)
+
+![Beranda landscape 844x390](docs/screenshots/index-844x390.png)
