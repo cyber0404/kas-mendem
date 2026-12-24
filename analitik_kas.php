@@ -26,7 +26,7 @@ $keluarBulanan = array_fill(1, 12, 0);
 
 $qMasuk = $pdo->prepare("SELECT bulan, SUM(nominal) as total FROM iuran_kas WHERE tahun = ? GROUP BY bulan");
 $qMasuk->execute([$tahunPilih]);
-foreach ($qMasuk as $r) $masukBulanan[(int)$r['bulan']] = (int)$r['total'];
+foreach ($qMasuk as $r) $masukBulanan[is_numeric($r['bulan'])?(int)$r['bulan']:(array_search($r['bulan'],['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'])+1)] = (int)$r['total'];
 
 $qKeluar = $pdo->prepare("SELECT MONTH(tanggal) as bln, SUM(nominal) as total FROM pengeluaran WHERE YEAR(tanggal) = ? GROUP BY MONTH(tanggal)");
 $qKeluar->execute([$tahunPilih]);
