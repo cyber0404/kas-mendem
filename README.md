@@ -38,3 +38,5 @@ Jangan commit config.php, data warga, foto pribadi, token, atau password. Repo i
 
 [Unduh Dusun Mendem v1.2.0 APK](https://github.com/cyber0404/kas-mendem/releases/download/v1.2.0/Dusun-Mendem-v1.2.0.apk) — Android 7+, notifikasi update otomatis.
 
+
+[Unduh Admin Mendem v1.0.0 APK](https://github.com/cyber0404/kas-mendem/releases/download/admin-v1.0.0/Admin-Mendem-v1.0.0.apk) — APK native khusus Kadus/RT: dashboard, input/edit/hapus iuran/pengeluaran/bansos/pengumuman/foto, verifikasi setoran, Data KK/Penduduk per RT, notifikasi update otomatis. Android 7+.
