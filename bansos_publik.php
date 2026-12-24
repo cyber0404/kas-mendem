@@ -95,10 +95,10 @@ $stmtWargaIuran = $pdo->prepare("
            i.nominal, i.tanggal_bayar, i.status_setor
     FROM kk k
     LEFT JOIN iuran_kas i ON k.no_kk = i.no_kk AND i.bulan = ? AND i.tahun = ?
-    WHERE (? = '' OR k.nama_kepala LIKE ? OR k.no_kk LIKE ? OR k.rt LIKE ?)
+    WHERE (? = '' OR k.nama_kepala LIKE ? OR k.rt LIKE ?)
     ORDER BY k.rt ASC, k.nama_kepala ASC
 ");
-$stmtWargaIuran->execute([$bulanPilih, $tahunPilih, $cariKK, "%$cariKK%", "%$cariKK%", "%$cariKK%"]);
+$stmtWargaIuran->execute([$bulanPilih, $tahunPilih, $cariKK, "%$cariKK%", "%$cariKK%"]);
 $listWargaIuran = $stmtWargaIuran->fetchAll();
 
 $stmtKeluarList = $pdo->prepare("SELECT * FROM pengeluaran WHERE YEAR(tanggal) = ? ORDER BY tanggal DESC, id DESC");
