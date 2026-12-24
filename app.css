@@ -588,3 +588,5 @@ img[alt*=Masjid]{display:block;margin:0 auto;width:100%;max-width:1100px;height:
 .alert-info strong{color:#123!important}
 .ms-dots{display:none!important}
 .admbar{flex-wrap:wrap!important}.admbar .btn{width:auto!important;flex:0 0 auto!important}
+
+form:has(>button[title=Logout]){width:auto!important;flex:0 0 auto!important;border:0!important;padding:0!important;background:transparent!important}
